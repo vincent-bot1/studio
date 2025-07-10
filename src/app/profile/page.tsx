@@ -387,8 +387,8 @@ function PublicProfileView({ user }: { user: User }) {
           <CardContent>
             {isPending ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="h-60 w-full" />
-                <div className="h-60 w-full" />
+                <Card><div className="h-60 w-full" /></Card>
+                <Card><div className="h-60 w-full" /></Card>
               </div>
             ) : userAds.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -408,8 +408,8 @@ function PublicProfileView({ user }: { user: User }) {
           <CardContent>
             {isPending ? (
               <div className="space-y-4">
-                <div className="h-20 w-full" />
-                <div className="h-20 w-full" />
+                <Card><div className="h-20 w-full" /></Card>
+                <Card><div className="h-20 w-full" /></Card>
               </div>
             ) : userReviews.length > 0 ? (
               <div className="space-y-4">
