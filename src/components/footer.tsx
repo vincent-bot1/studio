@@ -23,15 +23,15 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold font-headline">Legal</h3>
             <ul className="mt-4 space-y-2 text-sm">
-              <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Terms & Conditions</Link></li>
+              <li><Link href="/privacy-policy" className="text-muted-foreground hover:text-primary transition-colors">Terms & Conditions</Link></li>
               <li><Link href="/privacy-policy" className="text-muted-foreground hover:text-primary transition-colors">Privacy Policy</Link></li>
             </ul>
           </div>
           <div>
             <h3 className="font-semibold font-headline">Contact Us</h3>
             <ul className="mt-4 space-y-2 text-sm">
-              <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors">About Us</a></li>
-              <li><a href="#" className="text-muted-foreground hover:text-primary transition-colors">Contact Page</a></li>
+              <li><Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">About Us</Link></li>
+              <li><Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">Contact Page</Link></li>
             </ul>
           </div>
         </div>
