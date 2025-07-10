@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'next/navigation';
 import AdCard from '@/components/ad-card';
 import { ads, categories, locations } from '@/lib/mock-data';
 import type { Ad } from '@/lib/types';
@@ -16,9 +17,14 @@ import { Card, CardContent } from '@/components/ui/card';
 import { AnimatePresence, motion } from 'framer-motion';
 
 export default function Home() {
+  const searchParams = useSearchParams();
   const [category, setCategory] = useState('all');
   const [location, setLocation] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    setSearchQuery(searchParams.get('q') || '');
+  }, [searchParams]);
 
   const filteredAds = useMemo(() => {
     return ads.filter((ad: Ad) => {
@@ -84,7 +90,7 @@ export default function Home() {
             <motion.div layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="sm:col-span-2 lg:col-span-3 xl:col-span-4">
               <div className="text-center py-12">
                 <h2 className="text-2xl font-headline font-semibold">No Ads Found</h2>
-                <p className="text-muted-foreground mt-2">Try adjusting your filters to find what you're looking for.</p>
+                <p className="text-muted-foreground mt-2">Try adjusting your filters or search to find what you're looking for.</p>
               </div>
             </motion.div>
           )}

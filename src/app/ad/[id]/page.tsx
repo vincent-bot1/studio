@@ -13,19 +13,19 @@ async function AISafetyCheck({ title, description, price }: { title: string; des
   const isLikelyScam = safetyCheck.isLikelyScam;
 
   return (
-    <Card className={isLikelyScam ? 'border-destructive bg-destructive/10' : 'border-primary/20 bg-primary/5'}>
+    <Card className={isLikelyScam ? 'border-destructive bg-destructive/10' : 'border-green-500/20 bg-green-500/5'}>
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-lg font-headline">
           {isLikelyScam ? (
             <ShieldAlert className="h-5 w-5 text-destructive" />
           ) : (
-            <ShieldCheck className="h-5 w-5 text-primary" />
+            <ShieldCheck className="h-5 w-5 text-green-600" />
           )}
           AI Safety Check
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <p className={isLikelyScam ? 'text-destructive' : 'text-primary'}>
+        <p className={isLikelyScam ? 'text-destructive' : 'text-green-700'}>
           {safetyCheck.reason}
         </p>
       </CardContent>
@@ -104,7 +104,7 @@ export default async function AdDetailPage({ params }: { params: { id: string } 
                 <p className="text-foreground/80 whitespace-pre-wrap">{ad.description}</p>
               </div>
 
-              <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+              <Button asChild size="lg" className="w-full">
                 <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
                   <MessageSquare className="mr-2 h-5 w-5" />
                   Contact Seller via WhatsApp

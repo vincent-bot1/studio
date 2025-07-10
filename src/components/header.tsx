@@ -2,7 +2,7 @@
 "use client";
 
 import Link from 'next/link';
-import { ShoppingBag, Search, User, LogIn, UserPlus } from 'lucide-react';
+import { ShoppingBag, Search, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useEffect, useState } from 'react';
@@ -23,23 +23,12 @@ export default function Header() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-
-  // Determine if search should be shown
-  const showSearch = pathname === '/';
-
   // Handle search input changes
   const handleSearch = (query: string) => {
-    const params = new URLSearchParams(searchParams);
-    if (query) {
-      params.set('q', query);
-    } else {
-      params.delete('q');
-    }
-    // Note: this will re-render the page with the new search query
-    // The actual filtering logic is on the Home page component
-    router.replace(`${pathname}?${params.toString()}`);
+    // For this example, we'll just navigate to the home page with a search query.
+    // In a real app, you might want more sophisticated search routing.
+    router.push(`/?q=${encodeURIComponent(query)}`);
   };
-
 
   useEffect(() => {
     // Check if user is logged in from localStorage
@@ -75,20 +64,24 @@ export default function Header() {
             </Link>
           </div>
 
-          {showSearch && (
-            <div className="flex-1 flex justify-center px-8">
-              <div className="w-full max-w-lg relative">
+          <div className="flex-1 flex justify-center px-8">
+            <div className="w-full max-w-lg relative">
+              <form onSubmit={(e) => {
+                e.preventDefault();
+                const query = e.currentTarget.search.value;
+                handleSearch(query);
+              }}>
                 <Input
+                  name="search"
                   type="search"
                   placeholder="Search for items..."
                   className="pl-10 w-full"
-                  onChange={(e) => handleSearch(e.target.value)}
                   defaultValue={searchParams.get('q') || ''}
                 />
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-              </div>
+              </form>
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             </div>
-          )}
+          </div>
 
           <div className="flex items-center space-x-2">
             <Button asChild>
