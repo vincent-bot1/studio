@@ -1,3 +1,78 @@
+"use client";
+
+import { useState, useMemo } from 'react';
+import AdCard from '@/components/ad-card';
+import { ads, categories, locations } from '@/lib/mock-data';
+import type { Ad } from '@/lib/types';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Card, CardContent } from '@/components/ui/card';
+
 export default function Home() {
-  return <></>;
+  const [category, setCategory] = useState('all');
+  const [location, setLocation] = useState('all');
+
+  const filteredAds = useMemo(() => {
+    return ads.filter((ad: Ad) => {
+      const categoryMatch = category === 'all' || ad.category === category;
+      const locationMatch = location === 'all' || ad.location === location;
+      return categoryMatch && locationMatch;
+    });
+  }, [category, location]);
+
+  return (
+    <div className="space-y-8">
+      <div>
+        <h1 className="text-3xl md:text-4xl font-headline font-bold text-center mb-2">Find Your Next Deal</h1>
+        <p className="text-center text-muted-foreground text-lg">Browse thousands of classified ads across Kenya.</p>
+      </div>
+      
+      <Card>
+        <CardContent className="p-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <Select value={category} onValueChange={setCategory}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Filter by category" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Categories</SelectItem>
+                {categories.map((cat) => (
+                  <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+            <Select value={location} onValueChange={setLocation}>
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Filter by location" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All Locations</SelectItem>
+                {locations.map((loc) => (
+                  <SelectItem key={loc} value={loc}>{loc}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </CardContent>
+      </Card>
+
+      {filteredAds.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {filteredAds.map((ad) => (
+            <AdCard key={ad.id} ad={ad} />
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-12">
+          <h2 className="text-2xl font-headline font-semibold">No Ads Found</h2>
+          <p className="text-muted-foreground mt-2">Try adjusting your filters to find what you're looking for.</p>
+        </div>
+      )}
+    </div>
+  );
 }

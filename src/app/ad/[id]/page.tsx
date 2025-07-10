@@ -1,0 +1,92 @@
+import { notFound } from 'next/navigation';
+import Image from 'next/image';
+import { ads } from '@/lib/mock-data';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
+import { MapPin, Tag, MessageSquare } from 'lucide-react';
+
+export default function AdDetailPage({ params }: { params: { id: string } }) {
+  const ad = ads.find((a) => a.id === params.id);
+
+  if (!ad) {
+    notFound();
+  }
+
+  const whatsappLink = `https://wa.me/${ad.sellerPhone}?text=${encodeURIComponent(`Hi, I'm interested in your ad for "${ad.title}" on Kenya Classifieds.`)}`;
+
+  return (
+    <div className="grid md:grid-cols-5 gap-8">
+      <div className="md:col-span-3">
+        <Card>
+          <CardContent className="p-4">
+            <Carousel className="w-full">
+              <CarouselContent>
+                {ad.images.map((img, index) => (
+                  <CarouselItem key={index}>
+                    <div className="aspect-video relative rounded-lg overflow-hidden">
+                      <Image 
+                        src={img} 
+                        alt={`${ad.title} - image ${index + 1}`} 
+                        fill 
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, 75vw"
+                        data-ai-hint="product detail"
+                      />
+                    </div>
+                  </CarouselItem>
+                ))}
+              </CarouselContent>
+              {ad.images.length > 1 && (
+                <>
+                  <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2" />
+                  <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2" />
+                </>
+              )}
+            </Carousel>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="md:col-span-2">
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-2xl lg:text-3xl font-headline">{ad.title}</CardTitle>
+            <div className="flex flex-wrap gap-2 pt-2">
+              <Badge variant="secondary" className="flex items-center gap-1.5">
+                <Tag className="h-3.5 w-3.5" />
+                {ad.category}
+              </Badge>
+              <Badge variant="secondary" className="flex items-center gap-1.5">
+                <MapPin className="h-3.5 w-3.5" />
+                {ad.location}
+              </Badge>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="space-y-6">
+              <div>
+                <p className="text-3xl font-bold text-primary">
+                  KES {ad.price.toLocaleString()}
+                </p>
+              </div>
+
+              <div>
+                <h3 className="font-semibold font-headline mb-2">Description</h3>
+                <p className="text-foreground/80 whitespace-pre-wrap">{ad.description}</p>
+              </div>
+
+              <Button asChild size="lg" className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
+                <a href={whatsappLink} target="_blank" rel="noopener noreferrer">
+                  <MessageSquare className="mr-2 h-5 w-5" />
+                  Contact Seller via WhatsApp
+                </a>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
