@@ -25,7 +25,6 @@ import { generateImageForAd } from "@/ai/flows/generate-image-flow";
 import { generateDescriptionForAd } from "@/ai/flows/generate-description-flow";
 import { useState, useCallback } from "react";
 import Image from "next/image";
-import Header from "@/components/header";
 
 const formSchema = z.object({
   title: z.string().min(5, {
@@ -127,8 +126,6 @@ export default function PostAdPage() {
   const isLoading = isSubmitting || isGeneratingDesc || isGeneratingImage;
 
   return (
-    <>
-    <Header showSearch={false} />
     <div className="max-w-2xl mx-auto">
       <Card>
         <CardHeader>
@@ -277,6 +274,5 @@ export default function PostAdPage() {
         </CardContent>
       </Card>
     </div>
-    </>
   );
 }

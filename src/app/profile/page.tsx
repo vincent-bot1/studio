@@ -12,7 +12,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import Header from "@/components/header";
 
 type User = {
   email: string;
@@ -47,8 +46,6 @@ export default function ProfilePage() {
   }
 
   return (
-    <>
-      <Header showSearch={false} />
       <div className="flex items-center justify-center py-12">
         <Card className="w-full max-w-md">
           <CardHeader className="items-center text-center">
@@ -72,6 +69,5 @@ export default function ProfilePage() {
           </CardFooter>
         </Card>
       </div>
-    </>
   );
 }

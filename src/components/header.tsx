@@ -15,15 +15,31 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useRouter } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 
-interface HeaderProps {
-  onSearch?: (query: string) => void;
-  showSearch?: boolean;
-}
-
-export default function Header({ onSearch, showSearch = true }: HeaderProps) {
+export default function Header() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+
+  // Determine if search should be shown
+  const showSearch = pathname === '/';
+
+  // Handle search input changes
+  const handleSearch = (query: string) => {
+    const params = new URLSearchParams(searchParams);
+    if (query) {
+      params.set('q', query);
+    } else {
+      params.delete('q');
+    }
+    // Note: this will re-render the page with the new search query
+    // The actual filtering logic is on the Home page component
+    router.replace(`${pathname}?${params.toString()}`);
+  };
+
 
   useEffect(() => {
     // Check if user is logged in from localStorage
@@ -49,7 +65,7 @@ export default function Header({ onSearch, showSearch = true }: HeaderProps) {
 
 
   return (
-    <header className="bg-card border-b sticky top-0 z-40">
+    <header className="bg-card/95 backdrop-blur-sm border-b sticky top-0 z-40">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex items-center space-x-4">
@@ -59,14 +75,15 @@ export default function Header({ onSearch, showSearch = true }: HeaderProps) {
             </Link>
           </div>
 
-          {showSearch && onSearch && (
+          {showSearch && (
             <div className="flex-1 flex justify-center px-8">
               <div className="w-full max-w-lg relative">
                 <Input
                   type="search"
                   placeholder="Search for items..."
                   className="pl-10 w-full"
-                  onChange={(e) => onSearch(e.target.value)}
+                  onChange={(e) => handleSearch(e.target.value)}
+                  defaultValue={searchParams.get('q') || ''}
                 />
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               </div>
@@ -80,7 +97,7 @@ export default function Header({ onSearch, showSearch = true }: HeaderProps) {
             {isLoggedIn ? (
                <DropdownMenu>
                 <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon">
+                  <Button variant="secondary" size="icon" className="rounded-full">
                     <User className="h-5 w-5" />
                     <span className="sr-only">User Profile</span>
                   </Button>
@@ -95,16 +112,14 @@ export default function Header({ onSearch, showSearch = true }: HeaderProps) {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <div className="flex items-center space-x-2">
+              <div className="hidden sm:flex items-center space-x-2">
                  <Button variant="ghost" asChild>
                     <Link href="/login">
-                      <LogIn/>
                       Login
                     </Link>
                  </Button>
                  <Button variant="outline" asChild>
                     <Link href="/signup">
-                      <UserPlus />
                       Sign Up
                     </Link>
                  </Button>

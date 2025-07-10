@@ -13,7 +13,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card, CardContent } from '@/components/ui/card';
-import Header from '@/components/header';
 import { AnimatePresence, motion } from 'framer-motion';
 
 export default function Home() {
@@ -32,7 +31,6 @@ export default function Home() {
 
   return (
     <div className="space-y-8">
-       <Header onSearch={setSearchQuery} />
       <div>
         <h1 className="text-3xl md:text-4xl font-headline font-bold text-center mb-2">Find Your Next Deal</h1>
         <p className="text-center text-muted-foreground text-lg">Browse thousands of classified ads across Kenya.</p>

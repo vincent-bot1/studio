@@ -14,7 +14,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader2 } from "lucide-react";
-import Header from "@/components/header";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -41,8 +40,6 @@ export default function LoginPage() {
 
 
   return (
-    <>
-      <Header showSearch={false} />
       <div className="flex items-center justify-center py-12">
         <Card className="mx-auto max-w-sm w-full">
           <CardHeader>
@@ -88,6 +85,5 @@ export default function LoginPage() {
           </CardContent>
         </Card>
       </div>
-    </>
   );
 }
