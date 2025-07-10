@@ -1,0 +1,77 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Header from "@/components/header";
+
+type User = {
+  email: string;
+};
+
+export default function ProfilePage() {
+  const router = useRouter();
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    } else {
+      router.push("/login");
+    }
+  }, [router]);
+
+  const handleSignOut = () => {
+    localStorage.removeItem("user");
+    setUser(null);
+    router.push("/");
+  };
+
+  if (!user) {
+    return null; // Or a loading spinner
+  }
+
+  const getInitials = (email: string) => {
+    const name = email.split('@')[0];
+    return name.charAt(0).toUpperCase();
+  }
+
+  return (
+    <>
+      <Header showSearch={false} />
+      <div className="flex items-center justify-center py-12">
+        <Card className="w-full max-w-md">
+          <CardHeader className="items-center text-center">
+            <Avatar className="h-24 w-24 mb-4">
+              <AvatarImage src={`https://i.pravatar.cc/150?u=${user.email}`} alt={user.email} />
+              <AvatarFallback>{getInitials(user.email)}</AvatarFallback>
+            </Avatar>
+            <CardTitle className="text-2xl font-headline">{user.email}</CardTitle>
+            <CardDescription>Welcome back to Kenya Classifieds!</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="text-center">
+                <h3 className="font-semibold mb-2">My Ads</h3>
+                <p className="text-muted-foreground">You have not posted any ads yet.</p>
+            </div>
+          </CardContent>
+          <CardFooter>
+            <Button variant="outline" className="w-full" onClick={handleSignOut}>
+              Sign Out
+            </Button>
+          </CardFooter>
+        </Card>
+      </div>
+    </>
+  );
+}

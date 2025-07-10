@@ -2,9 +2,19 @@
 "use client";
 
 import Link from 'next/link';
-import { ShoppingBag, Search, User } from 'lucide-react';
+import { ShoppingBag, Search, User, LogIn, UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { useEffect, useState } from 'react';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import { useRouter } from 'next/navigation';
 
 interface HeaderProps {
   onSearch?: (query: string) => void;
@@ -12,6 +22,32 @@ interface HeaderProps {
 }
 
 export default function Header({ onSearch, showSearch = true }: HeaderProps) {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const router = useRouter();
+
+  useEffect(() => {
+    // Check if user is logged in from localStorage
+    const user = localStorage.getItem("user");
+    setIsLoggedIn(!!user);
+
+    const handleStorageChange = () => {
+      const user = localStorage.getItem("user");
+      setIsLoggedIn(!!user);
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => {
+        window.removeEventListener('storage', handleStorageChange);
+    };
+  }, []);
+
+  const handleSignOut = () => {
+    localStorage.removeItem("user");
+    setIsLoggedIn(false);
+    router.push("/");
+  };
+
+
   return (
     <header className="bg-card border-b sticky top-0 z-40">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
@@ -41,10 +77,39 @@ export default function Header({ onSearch, showSearch = true }: HeaderProps) {
             <Button asChild>
               <Link href="/post-ad">Post Ad</Link>
             </Button>
-            <Button variant="ghost" size="icon">
-              <User className="h-5 w-5" />
-              <span className="sr-only">User Profile</span>
-            </Button>
+            {isLoggedIn ? (
+               <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="icon">
+                    <User className="h-5 w-5" />
+                    <span className="sr-only">User Profile</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => router.push('/profile')}>Profile</DropdownMenuItem>
+                  <DropdownMenuItem>My Ads</DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleSignOut}>Sign Out</DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <div className="flex items-center space-x-2">
+                 <Button variant="ghost" asChild>
+                    <Link href="/login">
+                      <LogIn/>
+                      Login
+                    </Link>
+                 </Button>
+                 <Button variant="outline" asChild>
+                    <Link href="/signup">
+                      <UserPlus />
+                      Sign Up
+                    </Link>
+                 </Button>
+              </div>
+            )}
           </div>
         </div>
       </div>

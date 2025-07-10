@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
@@ -20,9 +20,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { categories, locations } from "@/lib/mock-data";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, UploadCloud } from "lucide-react";
+import { Loader2, UploadCloud, Wand2 } from "lucide-react";
 import { generateImageForAd } from "@/ai/flows/generate-image-flow";
-import { useState } from "react";
+import { generateDescriptionForAd } from "@/ai/flows/generate-description-flow";
+import { useState, useCallback } from "react";
 import Image from "next/image";
 import Header from "@/components/header";
 
@@ -43,7 +44,9 @@ const formSchema = z.object({
 
 export default function PostAdPage() {
   const { toast } = useToast();
-  const [isLoading, setIsLoading] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isGeneratingImage, setIsGeneratingImage] = useState(false);
+  const [isGeneratingDesc, setIsGeneratingDesc] = useState(false);
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -55,8 +58,43 @@ export default function PostAdPage() {
     },
   });
 
+  const adTitle = useWatch({ control: form.control, name: 'title' });
+
+  const handleGenerateDescription = useCallback(async () => {
+    if (!adTitle) {
+      toast({
+        variant: "destructive",
+        title: "Title is missing",
+        description: "Please enter a title before generating a description.",
+      });
+      return;
+    }
+    setIsGeneratingDesc(true);
+    try {
+      const result = await generateDescriptionForAd(adTitle);
+      if (result?.description) {
+        form.setValue("description", result.description, { shouldValidate: true });
+        toast({
+          title: "Description Generated!",
+          description: "The AI has created a description for your ad.",
+        });
+      }
+    } catch (error) {
+      console.error("Failed to generate description:", error);
+      toast({
+        variant: "destructive",
+        title: "Generation Failed",
+        description: "There was an error generating the ad description. Please try again.",
+      });
+    } finally {
+      setIsGeneratingDesc(false);
+    }
+  }, [adTitle, form, toast]);
+
+
   async function onSubmit(values: z.infer<typeof formSchema>) {
-    setIsLoading(true);
+    setIsSubmitting(true);
+    setIsGeneratingImage(true);
     setGeneratedImage(null);
     try {
       const imageResult = await generateImageForAd(values.title);
@@ -72,6 +110,7 @@ export default function PostAdPage() {
         description: "Your ad has been successfully submitted for review.",
       });
       form.reset();
+      setGeneratedImage(null);
     } catch (error) {
       console.error("Failed to generate image or submit ad:", error);
       toast({
@@ -80,13 +119,16 @@ export default function PostAdPage() {
         description: "There was an error generating the ad image. Please try again.",
       });
     } finally {
-      setIsLoading(false);
+      setIsSubmitting(false);
+      setIsGeneratingImage(false);
     }
   }
+  
+  const isLoading = isSubmitting || isGeneratingDesc || isGeneratingImage;
 
   return (
     <>
-    <Header/>
+    <Header showSearch={false} />
     <div className="max-w-2xl mx-auto">
       <Card>
         <CardHeader>
@@ -103,7 +145,7 @@ export default function PostAdPage() {
                   <FormItem>
                     <FormLabel>Ad Title</FormLabel>
                     <FormControl>
-                      <Input placeholder="e.g., Slightly Used iPhone 13" {...field} />
+                      <Input placeholder="e.g., Slightly Used iPhone 13" {...field} disabled={isLoading}/>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -115,9 +157,26 @@ export default function PostAdPage() {
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Description</FormLabel>
+                    <FormLabel className="flex items-center justify-between">
+                      <span>Description</span>
+                      <Button 
+                        type="button" 
+                        variant="ghost" 
+                        size="sm" 
+                        onClick={handleGenerateDescription} 
+                        disabled={!adTitle || isLoading}
+                        className="text-primary hover:text-primary -mr-2"
+                      >
+                        {isGeneratingDesc ? (
+                          <Loader2 className="h-4 w-4 animate-spin mr-2"/>
+                        ) : (
+                          <Wand2 className="h-4 w-4 mr-2" />
+                        )}
+                        Generate with AI
+                      </Button>
+                    </FormLabel>
                     <FormControl>
-                      <Textarea placeholder="Describe your item in detail..." className="min-h-[120px]" {...field} />
+                      <Textarea placeholder="Describe your item in detail..." className="min-h-[120px]" {...field} disabled={isLoading}/>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -132,7 +191,7 @@ export default function PostAdPage() {
                     <FormItem>
                       <FormLabel>Price (KES)</FormLabel>
                       <FormControl>
-                        <Input type="number" placeholder="e.g., 25000" {...field} />
+                        <Input type="number" placeholder="e.g., 25000" {...field} disabled={isLoading}/>
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -144,7 +203,7 @@ export default function PostAdPage() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Category</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isLoading}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder="Select a category" />
@@ -168,7 +227,7 @@ export default function PostAdPage() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Location</FormLabel>
-                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                      <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isLoading}>
                         <FormControl>
                           <SelectTrigger>
                             <SelectValue placeholder="Select your location" />
@@ -188,7 +247,7 @@ export default function PostAdPage() {
               <div>
                 <FormLabel>Ad Image</FormLabel>
                 <div className="mt-2 aspect-video w-full bg-muted rounded-lg flex items-center justify-center border-2 border-dashed">
-                  {isLoading ? (
+                  {isGeneratingImage ? (
                     <div className="flex flex-col items-center gap-2 text-muted-foreground">
                       <Loader2 className="h-8 w-8 animate-spin" />
                       <p>Generating your ad image...</p>
@@ -201,6 +260,7 @@ export default function PostAdPage() {
                     <div className="text-center text-muted-foreground">
                       <UploadCloud className="mx-auto h-12 w-12" />
                       <p className="mt-2 text-sm">An image will be generated automatically based on your ad title.</p>
+                      <p className="text-xs text-muted-foreground/80">This happens when you click Submit.</p>
                     </div>
                   )}
                 </div>
@@ -209,8 +269,8 @@ export default function PostAdPage() {
 
 
               <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
-                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                {isLoading ? 'Submitting...' : 'Submit Ad'}
+                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {isSubmitting ? 'Submitting...' : 'Submit Ad'}
               </Button>
             </form>
           </Form>
