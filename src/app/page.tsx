@@ -37,9 +37,16 @@ export default function Home() {
 
   return (
     <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl md:text-4xl font-headline font-bold text-center mb-2">Find Your Next Deal</h1>
-        <p className="text-center text-muted-foreground text-lg">Browse thousands of classified ads across Kenya.</p>
+      <div 
+        className="relative bg-cover bg-center rounded-lg overflow-hidden min-h-[300px] flex items-center justify-center text-center p-4"
+        style={{ backgroundImage: "url('https://placehold.co/1280x400.png')" }}
+        data-ai-hint="market street"
+      >
+        <div className="absolute inset-0 bg-black/50" />
+        <div className="relative z-10">
+          <h1 className="text-3xl md:text-5xl font-headline font-bold text-white mb-2">Find Your Next Deal</h1>
+          <p className="text-white/90 text-lg">Browse thousands of classified ads across Kenya.</p>
+        </div>
       </div>
       
       <Card>
