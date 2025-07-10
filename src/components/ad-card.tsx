@@ -15,17 +15,17 @@ export default function AdCard({ ad }: AdCardProps) {
     <Link href={`/ad/${ad.id}`}>
       <Card className="h-full flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 group">
         <CardHeader className="p-0">
-          <div className="relative aspect-video">
+          <div className="relative aspect-video overflow-hidden">
             <Image
               src={ad.images[0]}
               alt={ad.title}
               fill
-              className="object-cover"
+              className="object-cover transition-transform duration-500 ease-in-out group-hover:scale-110"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               data-ai-hint="secondhand product"
             />
             {ad.sellerIsVerified && (
-              <Badge className="absolute top-2 right-2 bg-green-500 text-white pointer-events-none">
+              <Badge className="absolute top-2 right-2 bg-green-500 text-white pointer-events-none z-10">
                 <CheckCircle className="h-4 w-4 mr-1.5" />
                 Verified Seller
               </Badge>
