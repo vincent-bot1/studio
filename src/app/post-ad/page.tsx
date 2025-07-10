@@ -18,13 +18,18 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { categories, locations } from "@/lib/mock-data";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, UploadCloud, Wand2 } from "lucide-react";
 import { generateImageForAd } from "@/ai/flows/generate-image-flow";
 import { generateDescriptionForAd } from "@/ai/flows/generate-description-flow";
+import { createAd } from "@/services/ads.service";
 import { useState, useCallback } from "react";
 import Image from "next/image";
+
+// Mock data for filters - this can be moved to a database later
+const categories = ['Phones', 'Furniture', 'Electronics', 'Vehicles', 'Fashion', 'Other'];
+const locations = ['Nairobi', 'Mombasa', 'Kisumu', 'Nakuru', 'Eldoret'];
+
 
 const formSchema = z.object({
   title: z.string().min(5, {
@@ -38,7 +43,9 @@ const formSchema = z.object({
   }),
   category: z.string({ required_error: "Please select a category." }),
   location: z.string({ required_error: "Please select a location." }),
-  images: z.any().optional(),
+  sellerPhone: z.string().min(10, {
+    message: "Please enter a valid phone number.",
+  }),
 });
 
 export default function PostAdPage() {
@@ -54,6 +61,7 @@ export default function PostAdPage() {
       title: "",
       description: "",
       price: 0,
+      sellerPhone: "",
     },
   });
 
@@ -97,12 +105,16 @@ export default function PostAdPage() {
     setGeneratedImage(null);
     try {
       const imageResult = await generateImageForAd(values.title);
-      if (imageResult?.imageUrl) {
-        setGeneratedImage(imageResult.imageUrl);
-        console.log("Generated Image URL:", imageResult.imageUrl);
+      const imageUrl = imageResult?.imageUrl || 'https://placehold.co/600x400.png';
+      
+      setGeneratedImage(imageUrl);
+      
+      const adData = {
+        ...values,
+        images: [imageUrl],
       }
       
-      console.log({ ...values, generatedImage: imageResult?.imageUrl });
+      await createAd(adData);
 
       toast({
         title: "Ad Submitted!",
@@ -115,7 +127,7 @@ export default function PostAdPage() {
       toast({
         variant: "destructive",
         title: "Submission Failed",
-        description: "There was an error generating the ad image. Please try again.",
+        description: "There was an error submitting your ad. Please try again.",
       });
     } finally {
       setIsSubmitting(false);
@@ -194,6 +206,21 @@ export default function PostAdPage() {
                     </FormItem>
                   )}
                 />
+                 <FormField
+                  control={form.control}
+                  name="sellerPhone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Your Phone Number</FormLabel>
+                      <FormControl>
+                        <Input type="tel" placeholder="e.g., 254712345678" {...field} disabled={isLoading}/>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <FormField
                   control={form.control}
                   name="category"
@@ -216,9 +243,7 @@ export default function PostAdPage() {
                     </FormItem>
                   )}
                 />
-              </div>
-
-               <FormField
+                <FormField
                   control={form.control}
                   name="location"
                   render={({ field }) => (
@@ -240,6 +265,7 @@ export default function PostAdPage() {
                     </FormItem>
                   )}
                 />
+              </div>
                 
               <div>
                 <FormLabel>Ad Image</FormLabel>

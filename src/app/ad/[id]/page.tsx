@@ -1,15 +1,24 @@
+
+'use server';
+
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
-import { ads } from '@/lib/mock-data';
+import { Ad } from '@/lib/types';
+import { getAdById } from '@/services/ads.service';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import { MapPin, Tag, MessageSquare, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { MapPin, Tag, MessageSquare, ShieldAlert, ShieldCheck, Loader2 } from 'lucide-react';
 import { analyzeAdForScams } from '@/ai/flows/scam-detector-flow';
+import { Suspense } from 'react';
+import { Skeleton } from '@/components/ui/skeleton';
 
 async function AISafetyCheck({ title, description, price }: { title: string; description: string; price: number }) {
   const safetyCheck = await analyzeAdForScams({ title, description, price });
+
+  if (!safetyCheck) return null;
+
   const isLikelyScam = safetyCheck.isLikelyScam;
 
   return (
@@ -33,14 +42,31 @@ async function AISafetyCheck({ title, description, price }: { title: string; des
   );
 }
 
+function AISafetyCheckSkeleton() {
+  return (
+     <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-lg font-headline">
+          <Loader2 className="h-5 w-5 animate-spin" />
+          AI Safety Check
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-2">
+        <Skeleton className="h-4 w-full" />
+        <Skeleton className="h-4 w-2/3" />
+      </CardContent>
+    </Card>
+  )
+}
+
 
 export default async function AdDetailPage({ params }: { params: { id: string } }) {
-  const ad = ads.find((a) => a.id === params.id);
+  const ad = await getAdById(params.id);
 
   if (!ad) {
     notFound();
   }
-
+  
   const whatsappLink = `https://wa.me/${ad.sellerPhone}?text=${encodeURIComponent(`Hi, I'm interested in your ad for "${ad.title}" on Kenya Classifieds.`)}`;
 
   return (
@@ -114,7 +140,9 @@ export default async function AdDetailPage({ params }: { params: { id: string } 
           </CardContent>
         </Card>
         
-        <AISafetyCheck title={ad.title} description={ad.description} price={ad.price} />
+        <Suspense fallback={<AISafetyCheckSkeleton />}>
+          <AISafetyCheck title={ad.title} description={ad.description} price={ad.price} />
+        </Suspense>
 
       </div>
     </div>

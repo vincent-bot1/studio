@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import Image from 'next/image';
 import type { Ad } from '@/lib/types';
@@ -32,11 +33,10 @@ export default function AdCard({ ad }: AdCardProps) {
             <span>{ad.location}</span>
           </div>
         </CardContent>
-        <CardFooter className="p-4 bg-muted/50 flex justify-between items-center">
+        <CardFooter className="p-4 bg-muted/50">
           <p className="text-lg font-bold text-primary">
             KES {ad.price.toLocaleString()}
           </p>
-          <Badge variant="secondary">{ad.category}</Badge>
         </CardFooter>
       </Card>
     </Link>
