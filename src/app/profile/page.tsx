@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -12,6 +13,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Link from "next/link";
+import { ShieldCheck } from "lucide-react";
 
 type User = {
   email: string;
@@ -56,11 +59,17 @@ export default function ProfilePage() {
             <CardTitle className="text-2xl font-headline">{user.email}</CardTitle>
             <CardDescription>Welcome back to Kenya Classifieds!</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="space-y-4">
             <div className="text-center">
                 <h3 className="font-semibold mb-2">My Ads</h3>
                 <p className="text-muted-foreground">You have not posted any ads yet.</p>
             </div>
+            <Button asChild variant="outline" className="w-full">
+              <Link href="/profile/verify">
+                <ShieldCheck className="mr-2 h-4 w-4" />
+                Verify Account
+              </Link>
+            </Button>
           </CardContent>
           <CardFooter>
             <Button variant="outline" className="w-full" onClick={handleSignOut}>
