@@ -1,3 +1,4 @@
+
 import type { Ad, AdCategory, AdLocation } from './types';
 
 export const categories: AdCategory[] = ['Phones', 'Furniture', 'Electronics', 'Vehicles', 'Fashion', 'Other'];

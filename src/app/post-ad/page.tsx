@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useForm } from "react-hook-form";
@@ -19,7 +20,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { categories, locations } from "@/lib/mock-data";
 import { useToast } from "@/hooks/use-toast";
-import { UploadCloud } from "lucide-react";
+import { Loader2, UploadCloud } from "lucide-react";
+import { generateImageForAd } from "@/ai/flows/generate-image-flow";
+import { useState } from "react";
+import Image from "next/image";
+import Header from "@/components/header";
 
 const formSchema = z.object({
   title: z.string().min(5, {
@@ -38,6 +43,8 @@ const formSchema = z.object({
 
 export default function PostAdPage() {
   const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
+  const [generatedImage, setGeneratedImage] = useState<string | null>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -48,16 +55,38 @@ export default function PostAdPage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    toast({
-      title: "Ad Submitted!",
-      description: "Your ad has been successfully submitted for review.",
-    });
-    form.reset();
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsLoading(true);
+    setGeneratedImage(null);
+    try {
+      const imageResult = await generateImageForAd(values.title);
+      if (imageResult?.imageUrl) {
+        setGeneratedImage(imageResult.imageUrl);
+        console.log("Generated Image URL:", imageResult.imageUrl);
+      }
+      
+      console.log({ ...values, generatedImage: imageResult?.imageUrl });
+
+      toast({
+        title: "Ad Submitted!",
+        description: "Your ad has been successfully submitted for review.",
+      });
+      form.reset();
+    } catch (error) {
+      console.error("Failed to generate image or submit ad:", error);
+      toast({
+        variant: "destructive",
+        title: "Submission Failed",
+        description: "There was an error generating the ad image. Please try again.",
+      });
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
+    <>
+    <Header/>
     <div className="max-w-2xl mx-auto">
       <Card>
         <CardHeader>
@@ -155,31 +184,39 @@ export default function PostAdPage() {
                     </FormItem>
                   )}
                 />
+                
+              <div>
+                <FormLabel>Ad Image</FormLabel>
+                <div className="mt-2 aspect-video w-full bg-muted rounded-lg flex items-center justify-center border-2 border-dashed">
+                  {isLoading ? (
+                    <div className="flex flex-col items-center gap-2 text-muted-foreground">
+                      <Loader2 className="h-8 w-8 animate-spin" />
+                      <p>Generating your ad image...</p>
+                    </div>
+                  ) : generatedImage ? (
+                     <div className="relative w-full h-full rounded-lg overflow-hidden">
+                       <Image src={generatedImage} alt="Generated ad image" layout="fill" objectFit="cover" />
+                     </div>
+                  ) : (
+                    <div className="text-center text-muted-foreground">
+                      <UploadCloud className="mx-auto h-12 w-12" />
+                      <p className="mt-2 text-sm">An image will be generated automatically based on your ad title.</p>
+                    </div>
+                  )}
+                </div>
+                <FormDescription className="mt-2">We use AI to create a stunning image for your listing. You can upload your own images after submission.</FormDescription>
+              </div>
 
-              <FormField
-                control={form.control}
-                name="images"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Upload Images</FormLabel>
-                    <FormControl>
-                      <div className="relative border-2 border-dashed border-muted rounded-lg p-6 text-center cursor-pointer hover:border-primary transition-colors">
-                        <UploadCloud className="mx-auto h-12 w-12 text-muted-foreground" />
-                        <p className="mt-2 text-sm text-muted-foreground">Click to upload or drag and drop</p>
-                        <Input type="file" multiple className="absolute top-0 left-0 w-full h-full opacity-0 cursor-pointer" {...field} />
-                      </div>
-                    </FormControl>
-                     <FormDescription>You can upload multiple images for your ad.</FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
 
-              <Button type="submit" size="lg" className="w-full">Submit Ad</Button>
+              <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
+                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {isLoading ? 'Submitting...' : 'Submit Ad'}
+              </Button>
             </form>
           </Form>
         </CardContent>
       </Card>
     </div>
+    </>
   );
 }
