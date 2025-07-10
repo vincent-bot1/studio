@@ -26,6 +26,7 @@ import { createAd } from "@/services/ads.service";
 import { useState, useCallback, useEffect } from "react";
 import Image from "next/image";
 import { Switch } from "@/components/ui/switch";
+import { useRouter } from "next/navigation";
 
 // Mock data for filters - this can be moved to a database later
 const categories = ['Phones', 'Furniture', 'Electronics', 'Vehicles', 'Fashion', 'Other'];
@@ -57,6 +58,7 @@ type User = {
 
 export default function PostAdPage() {
   const { toast } = useToast();
+  const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isGeneratingImage, setIsGeneratingImage] = useState(false);
   const [isGeneratingDesc, setIsGeneratingDesc] = useState(false);
@@ -67,8 +69,15 @@ export default function PostAdPage() {
     const storedUser = localStorage.getItem("user");
     if (storedUser) {
       setUser(JSON.parse(storedUser));
+    } else {
+        toast({
+            title: "Authentication Required",
+            description: "You must be logged in to post an ad.",
+            variant: "destructive",
+        });
+        router.push('/login');
     }
-  }, []);
+  }, [router, toast]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -116,6 +125,10 @@ export default function PostAdPage() {
 
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
+     if (!user) {
+        toast({ variant: 'destructive', title: 'Not logged in', description: 'You must be logged in.' });
+        return;
+    }
     setIsSubmitting(true);
     setIsGeneratingImage(true);
     setGeneratedImage(null);
@@ -129,6 +142,7 @@ export default function PostAdPage() {
         ...values,
         images: [imageUrl],
         sellerIsVerified: user?.isVerified || false,
+        sellerEmail: user.email,
       }
       
       await createAd(adData);
@@ -139,6 +153,8 @@ export default function PostAdPage() {
       });
       form.reset();
       setGeneratedImage(null);
+      router.push('/profile');
+
     } catch (error) {
       console.error("Failed to generate image or submit ad:", error);
       toast({

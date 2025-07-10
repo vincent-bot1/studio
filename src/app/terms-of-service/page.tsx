@@ -31,7 +31,7 @@ export default function TermsOfServicePage() {
           <section>
             <h2 className="text-xl font-headline font-semibold">3. User Reviews and Ratings</h2>
             <p>
-              Users may post reviews, comments, and other content, as long as the content is not illegal, obscene, threatening, defamatory, invasive of privacy, infringing of intellectual property rights, or otherwise injurious to third parties or objectionable. You are responsible for the content you post. We reserve the right (but not the obligation) to remove or edit such content.
+              Users may post reviews, comments, and other content, as long as the content is not illegal, obscene, threatening, defamatory, invasive of privacy, infringing of intellectual property rights, or otherwise injurious to third parties or objectionable. You are responsible for the content you post. We reserve the right (but not the obligation) to remove or edit such content. By posting a review, you grant us a non-exclusive, royalty-free, perpetual, and irrevocable right to use, reproduce, modify, adapt, publish, and display such content.
             </p>
           </section>
           

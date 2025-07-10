@@ -1,7 +1,8 @@
 
+
 import { db } from '@/lib/firebase';
 import { Ad } from '@/lib/types';
-import { collection, addDoc, getDocs, doc, getDoc, query, updateDoc, increment } from 'firebase/firestore';
+import { collection, addDoc, getDocs, doc, getDoc, query, updateDoc, increment, where } from 'firebase/firestore';
 
 const adsCollection = collection(db, 'ads');
 
@@ -20,18 +21,31 @@ export async function getAds(): Promise<Ad[]> {
     return ads;
 }
 
+export async function getAdsByUser(email: string): Promise<Ad[]> {
+    const q = query(adsCollection, where("sellerEmail", "==", email));
+    const querySnapshot = await getDocs(q);
+    const ads: Ad[] = [];
+    querySnapshot.forEach((doc) => {
+        ads.push({ id: doc.id, ...doc.data() } as Ad);
+    });
+    return ads;
+}
+
+
 export async function getAdById(id: string): Promise<Ad | null> {
     const docRef = doc(db, 'ads', id);
     const docSnap = await getDoc(docRef);
 
     if (docSnap.exists()) {
         // Atomically increment the view count
-        updateDoc(docRef, {
-            views: increment(1)
-        }).catch(err => {
+        try {
+           await updateDoc(docRef, {
+                views: increment(1)
+            });
+        } catch(err) {
             // Log the error but don't block the user from seeing the ad
             console.error("Failed to increment view count:", err);
-        });
+        }
         
         const adData = { id: docSnap.id, ...docSnap.data() } as Ad;
         // If views field doesn't exist, initialize it to 1 for the current view
@@ -46,3 +60,4 @@ export async function getAdById(id: string): Promise<Ad | null> {
         return null;
     }
 }
+
