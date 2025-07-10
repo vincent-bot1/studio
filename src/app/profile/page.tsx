@@ -227,12 +227,12 @@ function PrivateProfileView({ user }: { user: LoggedInUser }) {
                       <h3 className="font-semibold text-lg">Mobile Money</h3>
                   </div>
                   <div className="space-y-2">
-                  <Label htmlFor="mobile-money">Mobile Money Number</Label>
-                  <div className="flex gap-2">
-                      <Input id="mobile-money" placeholder="e.g., 254712345678" disabled/>
-                      <Button disabled>Link Account</Button>
-                  </div>
-                  <p className="text-xs text-muted-foreground">This feature is coming soon!</p>
+                    <Label htmlFor="mobile-money">Your Safaricom Number</Label>
+                    <div className="flex items-center justify-between p-3 bg-muted rounded-md">
+                        <span className="font-mono text-foreground">0712 345 678</span>
+                        <Button variant="link" className="h-auto p-0" disabled>Change</Button>
+                    </div>
+                    <p className="text-xs text-muted-foreground">This number is private and only visible to you. Linking feature coming soon!</p>
                   </div>
               </div>
 
