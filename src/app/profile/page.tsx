@@ -14,8 +14,11 @@ import {
 } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
-import { ShieldCheck, CheckCircle } from "lucide-react";
+import { ShieldCheck, CheckCircle, Wallet } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { Separator } from "@/components/ui/separator";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 
 type User = {
   email: string;
@@ -78,7 +81,7 @@ export default function ProfilePage() {
             </CardTitle>
             <CardDescription>Welcome back to Kenya Classifieds!</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4">
+          <CardContent className="space-y-6">
             <div className="text-center">
                 <h3 className="font-semibold mb-2">My Ads</h3>
                 <p className="text-muted-foreground">You have not posted any ads yet.</p>
@@ -89,6 +92,24 @@ export default function ProfilePage() {
                 {user.isVerified ? "Account Verified" : "Verify Account"}
               </Link>
             </Button>
+            
+            <Separator />
+            
+            <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                    <Wallet className="h-5 w-5 text-primary"/>
+                    <h3 className="font-semibold text-lg">Mobile Money</h3>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="mobile-money">Mobile Money Number</Label>
+                  <div className="flex gap-2">
+                    <Input id="mobile-money" placeholder="e.g., 254712345678" disabled/>
+                    <Button disabled>Link Account</Button>
+                  </div>
+                  <p className="text-xs text-muted-foreground">This feature is coming soon!</p>
+                </div>
+            </div>
+
           </CardContent>
           <CardFooter>
             <Button variant="outline" className="w-full" onClick={handleSignOut}>
