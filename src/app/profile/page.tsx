@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
-import { ShieldCheck, CheckCircle, Wallet, Settings, Star, MessageSquare, Loader2, Frown, Edit, UserX } from "lucide-react";
+import { ShieldCheck, CheckCircle, Wallet, Settings, Star, MessageSquare, Loader2, Frown, Edit, UserX, CreditCard } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Label } from "@/components/ui/label";
@@ -233,6 +233,18 @@ function PrivateProfileView({ user }: { user: LoggedInUser }) {
                         <Button variant="link" className="h-auto p-0" disabled>Change</Button>
                     </div>
                     <p className="text-xs text-muted-foreground">This number is private and only visible to you. Linking feature coming soon!</p>
+                  </div>
+              </div>
+              
+              <div className="space-y-4">
+                  <div className="flex items-center gap-3">
+                      <CreditCard className="h-5 w-5 text-primary"/>
+                      <h3 className="font-semibold text-lg">Credit/Debit Card</h3>
+                  </div>
+                  <div className="space-y-2 text-center p-4 border-2 border-dashed rounded-lg">
+                      <p className="text-muted-foreground text-sm">No card on file.</p>
+                      <Button variant="secondary" disabled>Link New Card</Button>
+                      <p className="text-xs text-muted-foreground mt-2">Secure card integration coming soon!</p>
                   </div>
               </div>
 
