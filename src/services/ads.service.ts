@@ -2,7 +2,7 @@
 
 import { db } from '@/lib/firebase';
 import { Ad } from '@/lib/types';
-import { collection, addDoc, getDocs, doc, getDoc, query, updateDoc, increment, where } from 'firebase/firestore';
+import { collection, addDoc, getDocs, doc, getDoc, query, updateDoc, increment, where, deleteDoc } from 'firebase/firestore';
 
 const adsCollection = collection(db, 'ads');
 
@@ -59,4 +59,9 @@ export async function getAdById(id: string): Promise<Ad | null> {
     } else {
         return null;
     }
+}
+
+export async function deleteAd(adId: string): Promise<void> {
+    const adDocRef = doc(db, 'ads', adId);
+    await deleteDoc(adDocRef);
 }
