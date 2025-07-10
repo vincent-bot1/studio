@@ -1,7 +1,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
-import { Building, MapPin, Target, Handshake, ShieldCheck } from 'lucide-react';
+import { Building, MapPin, Target, Handshake, ShieldCheck, Phone } from 'lucide-react';
 
 export default function AboutUsPage() {
   return (
@@ -55,11 +55,20 @@ export default function AboutUsPage() {
                 <Building className="h-7 w-7 text-primary" />
                 Our Office
               </h2>
-              <div className="flex items-start gap-4 p-4 border rounded-lg bg-muted/50">
-                <MapPin className="h-8 w-8 text-primary mt-1" />
-                <div>
-                    <p className="font-semibold">Come say hi! We are located in Nairobi.</p>
-                    <p className="text-muted-foreground">Seasons Area, Kasarani, Nairobi, Kenya</p>
+              <div className="space-y-4 p-4 border rounded-lg bg-muted/50">
+                <div className="flex items-start gap-4">
+                  <MapPin className="h-8 w-8 text-primary mt-1 flex-shrink-0" />
+                  <div>
+                      <p className="font-semibold">Come say hi! We are located in Nairobi.</p>
+                      <p className="text-muted-foreground">Seasons Area, Kasarani, Nairobi, Kenya</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4">
+                   <Phone className="h-7 w-7 text-primary mt-1 flex-shrink-0" />
+                   <div>
+                       <p className="font-semibold">Give us a call.</p>
+                       <p className="text-muted-foreground">0721418238</p>
+                   </div>
                 </div>
               </div>
             </section>
