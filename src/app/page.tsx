@@ -15,6 +15,8 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { redirect } from 'next/navigation';
+import { Button } from '@/components/ui/button';
+import { Search, Handshake, Phone } from 'lucide-react';
 
 // Mock data for filters - this can be moved to a database later
 const categories = ['Phones', 'Furniture', 'Electronics', 'Vehicles', 'Fashion', 'Other'];
@@ -114,54 +116,79 @@ export default async function Home({ searchParams }: { searchParams: { q?: strin
   
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       <div 
-        className="relative bg-cover bg-center rounded-lg overflow-hidden min-h-[300px] flex items-center justify-center text-center p-4"
+        className="relative bg-cover bg-center rounded-lg overflow-hidden min-h-[400px] flex items-center justify-center text-center p-4"
         style={{ backgroundImage: "url('https://placehold.co/1280x400.png')" }}
         data-ai-hint="market street"
       >
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="relative z-10">
-          <h1 className="text-3xl md:text-5xl font-headline font-bold text-white mb-2">Find Your Next Deal</h1>
-          <p className="text-white/90 text-lg">Browse thousands of classified ads across Kenya.</p>
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="relative z-10 max-w-4xl w-full mx-auto">
+          <h1 className="text-3xl md:text-5xl font-headline font-bold text-white mb-2">Find Your Next Deal in Kenya</h1>
+          <p className="text-white/90 text-lg mb-8">The ultimate marketplace for new and second-hand goods.</p>
+          
+           <Card className="bg-background/80 backdrop-blur-sm border-0">
+            <CardContent className="p-4">
+              <form action={handleFilter} className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end">
+                 <Select name="category" defaultValue={category}>
+                  <SelectTrigger className="w-full text-base h-12">
+                    <SelectValue placeholder="Filter by category" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Categories</SelectItem>
+                    {categories.map((cat) => (
+                      <SelectItem key={cat} value={cat}>{cat}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <Select name="location" defaultValue={location}>
+                  <SelectTrigger className="w-full text-base h-12">
+                    <SelectValue placeholder="Filter by location" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">All Locations</SelectItem>
+                    {locations.map((loc) => (
+                      <SelectItem key={loc} value={loc}>{loc}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <input type="hidden" name="q" value={searchQuery} />
+                 <Button type="submit" size="lg" className="w-full h-12 text-base">Filter Ads</Button>
+              </form>
+            </CardContent>
+          </Card>
         </div>
       </div>
       
-      <Card>
-        <CardContent className="p-4">
-          <form action={handleFilter} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-end">
-             <Select name="category" defaultValue={category}>
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder="Filter by category" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Categories</SelectItem>
-                {categories.map((cat) => (
-                  <SelectItem key={cat} value={cat}>{cat}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <Select name="location" defaultValue={location}>
-              <SelectTrigger className="w-full">
-                <SelectValue placeholder="Filter by location" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Locations</SelectItem>
-                {locations.map((loc) => (
-                  <SelectItem key={loc} value={loc}>{loc}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-            <input type="hidden" name="q" value={searchQuery} />
-             <button type="submit" className="bg-primary text-primary-foreground h-10 px-4 py-2 rounded-md w-full md:col-span-2 lg:col-span-1">Filter</button>
-          </form>
-        </CardContent>
-      </Card>
+      <section className="text-center">
+        <h2 className="text-3xl font-headline font-bold mb-4">How It Works</h2>
+        <p className="text-muted-foreground max-w-2xl mx-auto mb-8">Buying and selling on our platform is simple, secure, and fast. Follow these three easy steps to get started.</p>
+        <div className="grid md:grid-cols-3 gap-8">
+            <div className="p-6 bg-card border rounded-lg">
+                <Search className="h-10 w-10 text-primary mx-auto mb-4"/>
+                <h3 className="text-xl font-semibold font-headline mb-2">1. Find Your Item</h3>
+                <p className="text-muted-foreground">Use our powerful search and filtering tools to browse thousands of listings and find exactly what you're looking for.</p>
+            </div>
+             <div className="p-6 bg-card border rounded-lg">
+                <Phone className="h-10 w-10 text-primary mx-auto mb-4"/>
+                <h3 className="text-xl font-semibold font-headline mb-2">2. Contact the Seller</h3>
+                <p className="text-muted-foreground">Contact sellers safely through our platform or via WhatsApp to ask questions and arrange a meeting.</p>
+            </div>
+             <div className="p-6 bg-card border rounded-lg">
+                <Handshake className="h-10 w-10 text-primary mx-auto mb-4"/>
+                <h3 className="text-xl font-semibold font-headline mb-2">3. Close the Deal</h3>
+                <p className="text-muted-foreground">Meet the seller in a public place, inspect the item, and complete your purchase. Enjoy your new find!</p>
+            </div>
+        </div>
+      </section>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          <Suspense key={key} fallback={<AdListSkeleton />}>
-             <AdList searchQuery={searchQuery} category={category} location={location} />
-          </Suspense>
+      <div>
+        <h2 className="text-3xl font-headline font-bold mb-6">Recent Listings</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <Suspense key={key} fallback={<AdListSkeleton />}>
+               <AdList searchQuery={searchQuery} category={category} location={location} />
+            </Suspense>
+        </div>
       </div>
     </div>
   );
