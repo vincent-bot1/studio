@@ -1,7 +1,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
-import { Building, MapPin, Target, Handshake, ShieldCheck, Phone } from 'lucide-react';
+import { Building, MapPin, Target, Handshake, ShieldCheck, Phone, Truck } from 'lucide-react';
 
 export default function AboutUsPage() {
   return (
@@ -48,6 +48,16 @@ export default function AboutUsPage() {
                   <p>We are built for Kenyans, by Kenyans, with a deep understanding of the local market and its needs.</p>
                 </div>
               </div>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-headline font-semibold flex items-center gap-3 mb-3">
+                <Truck className="h-7 w-7 text-primary" />
+                Delivery Services
+              </h2>
+              <p className="text-lg leading-relaxed">
+                Need your item delivered? We've got you covered! We offer delivery services for your convenience. The payment for delivery depends on the product and the distance. Please get in touch with us to get a quote.
+              </p>
             </section>
 
             <section>
