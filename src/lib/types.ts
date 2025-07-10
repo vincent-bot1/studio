@@ -11,4 +11,5 @@ export type Ad = {
   location: AdLocation;
   images: string[];
   sellerPhone: string;
+  sellerIsVerified?: boolean;
 };

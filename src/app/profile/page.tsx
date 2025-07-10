@@ -14,10 +14,12 @@ import {
 } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, CheckCircle } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 type User = {
   email: string;
+  isVerified?: boolean;
 };
 
 export default function ProfilePage() {
@@ -25,12 +27,21 @@ export default function ProfilePage() {
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
-    const storedUser = localStorage.getItem("user");
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    } else {
-      router.push("/login");
-    }
+    const handleStorageChange = () => {
+      const storedUser = localStorage.getItem("user");
+      if (storedUser) {
+        setUser(JSON.parse(storedUser));
+      } else {
+        router.push("/login");
+      }
+    };
+
+    handleStorageChange(); // Initial load
+    window.addEventListener('storage', handleStorageChange);
+    
+    return () => {
+        window.removeEventListener('storage', handleStorageChange);
+    };
   }, [router]);
 
   const handleSignOut = () => {
@@ -56,7 +67,15 @@ export default function ProfilePage() {
               <AvatarImage src={`https://i.pravatar.cc/150?u=${user.email}`} alt={user.email} />
               <AvatarFallback>{getInitials(user.email)}</AvatarFallback>
             </Avatar>
-            <CardTitle className="text-2xl font-headline">{user.email}</CardTitle>
+            <CardTitle className="text-2xl font-headline flex items-center gap-2">
+              {user.email}
+              {user.isVerified && (
+                <Badge className="bg-green-500 hover:bg-green-600 text-white">
+                  <CheckCircle className="h-4 w-4 mr-1.5"/>
+                  Verified
+                </Badge>
+              )}
+            </CardTitle>
             <CardDescription>Welcome back to Kenya Classifieds!</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -64,10 +83,10 @@ export default function ProfilePage() {
                 <h3 className="font-semibold mb-2">My Ads</h3>
                 <p className="text-muted-foreground">You have not posted any ads yet.</p>
             </div>
-            <Button asChild variant="outline" className="w-full">
+             <Button asChild variant="outline" className="w-full" disabled={user.isVerified}>
               <Link href="/profile/verify">
                 <ShieldCheck className="mr-2 h-4 w-4" />
-                Verify Account
+                {user.isVerified ? "Account Verified" : "Verify Account"}
               </Link>
             </Button>
           </CardContent>

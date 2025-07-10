@@ -23,7 +23,7 @@ import { Loader2, UploadCloud, Wand2 } from "lucide-react";
 import { generateImageForAd } from "@/ai/flows/generate-image-flow";
 import { generateDescriptionForAd } from "@/ai/flows/generate-description-flow";
 import { createAd } from "@/services/ads.service";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import Image from "next/image";
 
 // Mock data for filters - this can be moved to a database later
@@ -48,12 +48,25 @@ const formSchema = z.object({
   }),
 });
 
+type User = {
+  email: string;
+  isVerified?: boolean;
+}
+
 export default function PostAdPage() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isGeneratingImage, setIsGeneratingImage] = useState(false);
   const [isGeneratingDesc, setIsGeneratingDesc] = useState(false);
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    }
+  }, []);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -112,6 +125,7 @@ export default function PostAdPage() {
       const adData = {
         ...values,
         images: [imageUrl],
+        sellerIsVerified: user?.isVerified || false,
       }
       
       await createAd(adData);

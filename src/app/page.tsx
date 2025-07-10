@@ -14,7 +14,6 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
-import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 
 // Mock data for filters - this can be moved to a database later
@@ -31,7 +30,14 @@ async function AdList({ searchQuery, category, location }: { searchQuery?: strin
     return categoryMatch && locationMatch && searchMatch;
   });
 
-  if (filteredAds.length === 0) {
+  // Sort ads to show verified sellers first
+  const sortedAds = filteredAds.sort((a, b) => {
+    const aVerified = a.sellerIsVerified ?? false;
+    const bVerified = b.sellerIsVerified ?? false;
+    return (bVerified as any) - (aVerified as any);
+  });
+
+  if (sortedAds.length === 0) {
     return (
       <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4">
         <div className="text-center py-12">
@@ -44,7 +50,7 @@ async function AdList({ searchQuery, category, location }: { searchQuery?: strin
   
   return (
      <>
-      {filteredAds.map((ad, i) => (
+      {sortedAds.map((ad, i) => (
         <AdCard ad={ad} key={ad.id} />
       ))}
      </>
@@ -70,6 +76,20 @@ function AdListSkeleton() {
   )
 }
 
+async function handleFilter(formData: FormData) {
+  'use server';
+  const category = formData.get('category') as string || 'all';
+  const location = formData.get('location') as string || 'all';
+  const currentQuery = formData.get('q') as string || '';
+  
+  const params = new URLSearchParams();
+  if (currentQuery) params.set('q', currentQuery);
+  if (category !== 'all') params.set('category', category);
+  if (location !== 'all') params.set('location', location);
+
+  redirect(`/?${params.toString()}`);
+}
+
 
 export default async function Home({ searchParams }: { searchParams: { q?: string, category?: string, location?: string }}) {
   const searchQuery = searchParams.q || '';
@@ -79,20 +99,6 @@ export default async function Home({ searchParams }: { searchParams: { q?: strin
   // This is a workaround to allow form actions to re-render the page with new search params
   const key = `${searchQuery}-${category}-${location}`;
   
-  async function handleFilter(formData: FormData) {
-    'use server';
-    const category = formData.get('category') as string || 'all';
-    const location = formData.get('location') as string || 'all';
-    const currentQuery = formData.get('q') as string || '';
-    
-    const params = new URLSearchParams();
-    if (currentQuery) params.set('q', currentQuery);
-    if (category !== 'all') params.set('category', category);
-    if (location !== 'all') params.set('location', location);
-
-    redirect(`/?${params.toString()}`);
-  }
-
 
   return (
     <div className="space-y-8">

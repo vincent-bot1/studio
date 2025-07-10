@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import { MapPin, Tag, MessageSquare, ShieldAlert, ShieldCheck, Loader2 } from 'lucide-react';
+import { MapPin, Tag, MessageSquare, ShieldAlert, ShieldCheck, Loader2, CheckCircle } from 'lucide-react';
 import { analyzeAdForScams } from '@/ai/flows/scam-detector-flow';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -106,6 +106,12 @@ export default async function AdDetailPage({ params }: { params: { id: string } 
         <Card>
           <CardHeader>
             <CardTitle className="text-2xl lg:text-3xl font-headline">{ad.title}</CardTitle>
+             {ad.sellerIsVerified && (
+                <Badge className="bg-green-500 hover:bg-green-600 text-white w-fit mt-2">
+                  <CheckCircle className="h-4 w-4 mr-1.5"/>
+                  Verified Seller
+                </Badge>
+              )}
             <div className="flex flex-wrap gap-2 pt-2">
               <Badge variant="secondary" className="flex items-center gap-1.5">
                 <Tag className="h-3.5 w-3.5" />

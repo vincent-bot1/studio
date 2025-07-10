@@ -14,6 +14,7 @@ import { compareFacesForVerification } from "@/ai/flows/face-comparison-flow";
 
 type User = {
   email: string;
+  isVerified?: boolean;
 };
 
 // Helper to convert image URL to data URI
@@ -114,6 +115,14 @@ export default function VerifyAccountPage() {
             selfieImageDataUri,
         });
 
+        if (result.isMatch) {
+            const updatedUser = { ...user, isVerified: true };
+            localStorage.setItem("user", JSON.stringify(updatedUser));
+            setUser(updatedUser);
+            // Trigger storage event to update header etc.
+            window.dispatchEvent(new Event("storage"));
+        }
+
         setVerificationResult(result);
         toast({
             title: result.isMatch ? "Verification Successful!" : "Verification Failed",
@@ -192,20 +201,26 @@ export default function VerifyAccountPage() {
                 </AlertDescription>
             </Alert>
           )}
-
-          <Button onClick={handleCapture} disabled={!hasCameraPermission || isVerifying} size="lg" className="w-full">
-            {isVerifying ? (
-                <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Verifying...
-                </>
-            ) : (
-                <>
-                    <Camera className="mr-2 h-4 w-4" />
-                    Capture & Verify
-                </>
-            )}
-          </Button>
+          
+          {user.isVerified ? (
+            <div className="text-center p-4 bg-green-500/10 text-green-700 rounded-lg font-medium flex items-center justify-center gap-2">
+                <CheckCircle className="h-5 w-5"/> Your account is already verified.
+            </div>
+          ) : (
+            <Button onClick={handleCapture} disabled={!hasCameraPermission || isVerifying} size="lg" className="w-full">
+              {isVerifying ? (
+                  <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                      Verifying...
+                  </>
+              ) : (
+                  <>
+                      <Camera className="mr-2 h-4 w-4" />
+                      Capture & Verify
+                  </>
+              )}
+            </Button>
+          )}
 
         </CardContent>
       </Card>
