@@ -12,5 +12,6 @@ export type Ad = {
   images: string[];
   sellerPhone: string;
   sellerIsVerified?: boolean;
+  isPremium?: boolean;
   views: number;
 };

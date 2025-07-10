@@ -19,12 +19,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, UploadCloud, Wand2 } from "lucide-react";
+import { Loader2, UploadCloud, Wand2, Star } from "lucide-react";
 import { generateImageForAd } from "@/ai/flows/generate-image-flow";
 import { generateDescriptionForAd } from "@/ai/flows/generate-description-flow";
 import { createAd } from "@/services/ads.service";
 import { useState, useCallback, useEffect } from "react";
 import Image from "next/image";
+import { Switch } from "@/components/ui/switch";
 
 // Mock data for filters - this can be moved to a database later
 const categories = ['Phones', 'Furniture', 'Electronics', 'Vehicles', 'Fashion', 'Other'];
@@ -46,6 +47,7 @@ const formSchema = z.object({
   sellerPhone: z.string().min(10, {
     message: "Please enter a valid phone number.",
   }),
+  isPremium: z.boolean().default(false),
 });
 
 type User = {
@@ -75,6 +77,7 @@ export default function PostAdPage() {
       description: "",
       price: 0,
       sellerPhone: "",
+      isPremium: false,
     },
   });
 
@@ -280,6 +283,31 @@ export default function PostAdPage() {
                   )}
                 />
               </div>
+              
+              <FormField
+                control={form.control}
+                name="isPremium"
+                render={({ field }) => (
+                  <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4 bg-muted/50">
+                    <div className="space-y-0.5">
+                      <FormLabel className="text-base flex items-center gap-2">
+                        <Star className="h-4 w-4 text-amber-500" />
+                        Make this ad premium
+                      </FormLabel>
+                      <FormDescription>
+                        Your ad will be displayed 5x more than normal posts.
+                      </FormDescription>
+                    </div>
+                    <FormControl>
+                      <Switch
+                        checked={field.value}
+                        onCheckedChange={field.onChange}
+                        disabled={isLoading}
+                      />
+                    </FormControl>
+                  </FormItem>
+                )}
+              />
                 
               <div>
                 <FormLabel>Ad Image</FormLabel>

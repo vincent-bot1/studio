@@ -30,14 +30,27 @@ async function AdList({ searchQuery, category, location }: { searchQuery?: strin
     return categoryMatch && locationMatch && searchMatch;
   });
 
-  // Sort ads to show verified sellers first
+  // Sort ads to show premium, then verified sellers first
   const sortedAds = filteredAds.sort((a, b) => {
-    const aVerified = a.sellerIsVerified ?? false;
-    const bVerified = b.sellerIsVerified ?? false;
-    return (bVerified as any) - (aVerified as any);
+    const aScore = (a.isPremium ? 10 : 0) + (a.sellerIsVerified ? 5 : 0);
+    const bScore = (b.isPremium ? 10 : 0) + (b.sellerIsVerified ? 5 : 0);
+    return bScore - aScore;
   });
 
-  if (sortedAds.length === 0) {
+  // Duplicate premium ads to increase visibility
+  const boostedAds: Ad[] = [];
+  sortedAds.forEach(ad => {
+    if (ad.isPremium) {
+      for (let i = 0; i < 5; i++) {
+        boostedAds.push({ ...ad, id: `${ad.id}-${i}` }); // Add unique key for React
+      }
+    } else {
+      boostedAds.push(ad);
+    }
+  });
+
+
+  if (boostedAds.length === 0) {
     return (
       <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4">
         <div className="text-center py-12">
@@ -50,7 +63,7 @@ async function AdList({ searchQuery, category, location }: { searchQuery?: strin
   
   return (
      <>
-      {sortedAds.map((ad, i) => (
+      {boostedAds.map((ad) => (
         <AdCard ad={ad} key={ad.id} />
       ))}
      </>

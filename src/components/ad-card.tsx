@@ -3,7 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Ad } from '@/lib/types';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, MapPin } from 'lucide-react';
+import { CheckCircle, MapPin, Star } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 
 interface AdCardProps {
@@ -12,7 +12,7 @@ interface AdCardProps {
 
 export default function AdCard({ ad }: AdCardProps) {
   return (
-    <Link href={`/ad/${ad.id}`}>
+    <Link href={`/ad/${ad.id.split('-')[0]}`}>
       <Card className="h-full flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 group">
         <CardHeader className="p-0">
           <div className="relative aspect-video overflow-hidden">
@@ -24,12 +24,20 @@ export default function AdCard({ ad }: AdCardProps) {
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               data-ai-hint="secondhand product"
             />
-            {ad.sellerIsVerified && (
-              <Badge className="absolute top-2 right-2 bg-green-500 text-white pointer-events-none z-10">
-                <CheckCircle className="h-4 w-4 mr-1.5" />
-                Verified Seller
-              </Badge>
-            )}
+            <div className="absolute top-2 right-2 flex flex-col gap-2 items-end">
+              {ad.isPremium && (
+                <Badge className="bg-amber-400 text-amber-900 hover:bg-amber-500 pointer-events-none z-10">
+                  <Star className="h-4 w-4 mr-1.5" />
+                  Premium
+                </Badge>
+              )}
+              {ad.sellerIsVerified && (
+                <Badge className="bg-green-500 text-white hover:bg-green-600 pointer-events-none z-10">
+                  <CheckCircle className="h-4 w-4 mr-1.5" />
+                  Verified Seller
+                </Badge>
+              )}
+            </div>
           </div>
         </CardHeader>
         <CardContent className="p-4 flex-grow">
