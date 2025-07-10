@@ -11,7 +11,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 
-export const FaceComparisonInputSchema = z.object({
+const FaceComparisonInputSchema = z.object({
   profileImageDataUri: z
     .string()
     .describe(
@@ -25,7 +25,7 @@ export const FaceComparisonInputSchema = z.object({
 });
 export type FaceComparisonInput = z.infer<typeof FaceComparisonInputSchema>;
 
-export const FaceComparisonOutputSchema = z.object({
+const FaceComparisonOutputSchema = z.object({
   isMatch: z
     .boolean()
     .describe(
