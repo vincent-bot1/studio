@@ -60,4 +60,3 @@ export async function getAdById(id: string): Promise<Ad | null> {
         return null;
     }
 }
-
