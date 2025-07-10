@@ -13,6 +13,53 @@ import { MapPin, Tag, MessageSquare, ShieldAlert, ShieldCheck, Loader2, CheckCir
 import { analyzeAdForScams } from '@/ai/flows/scam-detector-flow';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
+import type { Metadata, ResolvingMetadata } from 'next';
+
+type Props = {
+  params: { id: string }
+}
+
+export async function generateMetadata(
+  { params }: Props,
+  parent: ResolvingMetadata
+): Promise<Metadata> {
+  const id = params.id
+  const ad = await getAdById(id);
+
+  if (!ad) {
+    return {
+      title: 'Ad Not Found'
+    }
+  }
+
+  const previousImages = (await parent).openGraph?.images || []
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:9002';
+
+  return {
+    title: ad.title,
+    description: ad.description,
+    openGraph: {
+      title: ad.title,
+      description: ad.description,
+      url: `${siteUrl}/ad/${ad.id}`,
+      images: [
+        {
+          url: ad.images[0],
+          width: 1200,
+          height: 630,
+          alt: ad.title,
+        },
+        ...previousImages,
+      ],
+    },
+     twitter: {
+      card: 'summary_large_image',
+      title: ad.title,
+      description: ad.description,
+      images: [ad.images[0]],
+    },
+  }
+}
 
 async function AISafetyCheck({ title, description, price }: { title: string; description: string; price: number }) {
   const safetyCheck = await analyzeAdForScams({ title, description, price });

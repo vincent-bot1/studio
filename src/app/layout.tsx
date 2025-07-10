@@ -13,9 +13,48 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:9002';
+
 export const metadata: Metadata = {
-  title: 'Kenya Classifieds',
-  description: 'Buy and sell second-hand items in Kenya. Find great deals on electronics, furniture, vehicles, and more.',
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: 'Kenya Classifieds - Buy & Sell Second-hand Goods',
+    template: '%s | Kenya Classifieds',
+  },
+  description: 'Your trusted marketplace for second-hand goods in Kenya. Find great deals on electronics, furniture, vehicles, and more.',
+  openGraph: {
+    title: 'Kenya Classifieds - Buy & Sell Second-hand Goods',
+    description: 'Your trusted marketplace for second-hand goods in Kenya.',
+    url: siteUrl,
+    siteName: 'Kenya Classifieds',
+    images: [
+      {
+        url: 'https://placehold.co/1200x630.png',
+        width: 1200,
+        height: 630,
+        alt: 'Kenya Classifieds',
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Kenya Classifieds - Buy & Sell Second-hand Goods',
+    description: 'Your trusted marketplace for second-hand goods in Kenya.',
+    images: ['https://placehold.co/1200x630.png'],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
 };
 
 export default function RootLayout({
