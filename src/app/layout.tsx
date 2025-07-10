@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
@@ -18,13 +19,13 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:9002';
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Kenya Classifieds - Buy & Sell Second-hand Goods',
+    default: 'Kenya Classifieds - Buy & Sell New and Used Goods Locally',
     template: '%s | Kenya Classifieds',
   },
-  description: 'Your trusted marketplace for second-hand goods in Kenya. Find great deals on electronics, furniture, vehicles, and more.',
+  description: 'The best online marketplace in Kenya to buy and sell second-hand goods. Find great deals on electronics, furniture, cars, fashion and more. Post your ad for free!',
   openGraph: {
-    title: 'Kenya Classifieds - Buy & Sell Second-hand Goods',
-    description: 'Your trusted marketplace for second-hand goods in Kenya.',
+    title: 'Kenya Classifieds - Buy & Sell New and Used Goods Locally',
+    description: 'The best online marketplace in Kenya to buy and sell second-hand goods.',
     url: siteUrl,
     siteName: 'Kenya Classifieds',
     images: [
@@ -32,16 +33,16 @@ export const metadata: Metadata = {
         url: 'https://placehold.co/1200x630.png',
         width: 1200,
         height: 630,
-        alt: 'Kenya Classifieds',
+        alt: 'A vibrant marketplace in Kenya, showing people shopping for various goods.',
       },
     ],
-    locale: 'en_US',
+    locale: 'en_KE',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Kenya Classifieds - Buy & Sell Second-hand Goods',
-    description: 'Your trusted marketplace for second-hand goods in Kenya.',
+    title: 'Kenya Classifieds - Buy & Sell New and Used Goods Locally',
+    description: 'The best online marketplace in Kenya to buy and sell second-hand goods.',
     images: ['https://placehold.co/1200x630.png'],
   },
   robots: {

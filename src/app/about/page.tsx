@@ -1,7 +1,7 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
-import { Building, MapPin, Target, Handshake, ShieldCheck, Phone, Truck } from 'lucide-react';
+import { Building, MapPin, Target, Handshake, ShieldCheck, Phone, Truck, Users } from 'lucide-react';
 
 export default function AboutUsPage() {
   return (
@@ -9,7 +9,7 @@ export default function AboutUsPage() {
       <Card>
         <CardHeader className="text-center">
           <CardTitle className="text-3xl md:text-4xl font-headline">About Kenya Classifieds</CardTitle>
-          <p className="text-muted-foreground text-lg">Your trusted partner in buying and selling.</p>
+          <p className="text-muted-foreground text-lg">Connecting Communities, Creating Opportunities.</p>
         </CardHeader>
         <CardContent className="space-y-8">
           <div className="relative aspect-video rounded-lg overflow-hidden shadow-lg">
@@ -18,7 +18,7 @@ export default function AboutUsPage() {
                 alt="Nairobi Skyline"
                 fill
                 className="object-cover"
-                data-ai-hint="city skyline"
+                data-ai-hint="kenyan market"
               />
           </div>
          
@@ -29,7 +29,7 @@ export default function AboutUsPage() {
                 Our Mission
               </h2>
               <p className="text-lg leading-relaxed">
-                At Kenya Classifieds, our mission is to create a safe, simple, and effective online marketplace for all Kenyans. We believe in connecting people and creating opportunities by providing a platform where anyone can easily buy and sell second-hand goods, find great deals, and contribute to a more sustainable economy.
+                Our mission is to empower every Kenyan by creating a safe, simple, and effective online marketplace. We are dedicated to connecting people, fostering local commerce, and building a sustainable future where second-hand doesn't mean second-best.
               </p>
             </section>
 
@@ -38,26 +38,23 @@ export default function AboutUsPage() {
                 <Handshake className="h-7 w-7 text-primary" />
                 Our Values
               </h2>
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="p-4 bg-muted/50 rounded-lg">
-                  <h3 className="font-semibold text-lg flex items-center gap-2 mb-1"><ShieldCheck className="h-5 w-5"/>Trust & Safety</h3>
-                  <p>We prioritize your security with features like our AI Scam Detector to ensure a safe trading environment.</p>
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="p-4 bg-muted/50 rounded-lg text-center">
+                  <ShieldCheck className="h-8 w-8 mx-auto mb-2 text-primary"/>
+                  <h3 className="font-semibold text-lg mb-1">Trust & Safety</h3>
+                  <p className="text-sm text-muted-foreground">Your security is our top priority. We use AI-powered tools and user verification to create a safe trading environment for everyone.</p>
                 </div>
-                 <div className="p-4 bg-muted/50 rounded-lg">
-                  <h3 className="font-semibold text-lg mb-1">Community Focus</h3>
-                  <p>We are built for Kenyans, by Kenyans, with a deep understanding of the local market and its needs.</p>
+                 <div className="p-4 bg-muted/50 rounded-lg text-center">
+                  <Users className="h-8 w-8 mx-auto mb-2 text-primary"/>
+                  <h3 className="font-semibold text-lg mb-1">Community First</h3>
+                  <p className="text-sm text-muted-foreground">Built for Kenyans, by Kenyans. We understand the local market and are committed to serving the needs of our community.</p>
+                </div>
+                 <div className="p-4 bg-muted/50 rounded-lg text-center">
+                  <Truck className="h-8 w-8 mx-auto mb-2 text-primary"/>
+                   <h3 className="font-semibold text-lg mb-1">Convenience</h3>
+                  <p className="text-sm text-muted-foreground">From easy ad posting to optional delivery services, we strive to make buying and selling as hassle-free as possible.</p>
                 </div>
               </div>
-            </section>
-
-            <section>
-              <h2 className="text-2xl font-headline font-semibold flex items-center gap-3 mb-3">
-                <Truck className="h-7 w-7 text-primary" />
-                Delivery Services
-              </h2>
-              <p className="text-lg leading-relaxed">
-                Need your item delivered? We've got you covered! We offer delivery services for your convenience. The payment for delivery depends on the product and the distance. Please get in touch with us to get a quote.
-              </p>
             </section>
 
             <section>
