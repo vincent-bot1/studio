@@ -5,9 +5,36 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import { MapPin, Tag, MessageSquare } from 'lucide-react';
+import { MapPin, Tag, MessageSquare, ShieldAlert, ShieldCheck } from 'lucide-react';
+import { analyzeAdForScams } from '@/ai/flows/scam-detector-flow';
 
-export default function AdDetailPage({ params }: { params: { id: string } }) {
+async function AISafetyCheck({ title, description, price }: { title: string; description: string; price: number }) {
+  const safetyCheck = await analyzeAdForScams({ title, description, price });
+  const isLikelyScam = safetyCheck.isLikelyScam;
+
+  return (
+    <Card className={isLikelyScam ? 'border-destructive bg-destructive/10' : 'border-primary/20 bg-primary/5'}>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2 text-lg font-headline">
+          {isLikelyScam ? (
+            <ShieldAlert className="h-5 w-5 text-destructive" />
+          ) : (
+            <ShieldCheck className="h-5 w-5 text-primary" />
+          )}
+          AI Safety Check
+        </CardTitle>
+      </CardHeader>
+      <CardContent>
+        <p className={isLikelyScam ? 'text-destructive' : 'text-primary'}>
+          {safetyCheck.reason}
+        </p>
+      </CardContent>
+    </Card>
+  );
+}
+
+
+export default async function AdDetailPage({ params }: { params: { id: string } }) {
   const ad = ads.find((a) => a.id === params.id);
 
   if (!ad) {
@@ -49,7 +76,7 @@ export default function AdDetailPage({ params }: { params: { id: string } }) {
         </Card>
       </div>
 
-      <div className="md:col-span-2">
+      <div className="md:col-span-2 space-y-6">
         <Card>
           <CardHeader>
             <CardTitle className="text-2xl lg:text-3xl font-headline">{ad.title}</CardTitle>
@@ -86,6 +113,9 @@ export default function AdDetailPage({ params }: { params: { id: string } }) {
             </div>
           </CardContent>
         </Card>
+        
+        <AISafetyCheck title={ad.title} description={ad.description} price={ad.price} />
+
       </div>
     </div>
   );
