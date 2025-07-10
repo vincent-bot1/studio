@@ -15,6 +15,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader2 } from "lucide-react";
+import { findOrCreateUser } from "@/services/users.service";
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -60,8 +61,8 @@ export default function LoginPage() {
     // This is a mock sign-in. In a real app, you'd use Firebase Auth or another service.
     await new Promise(resolve => setTimeout(resolve, 1000));
     if (email && password) {
-      // Simulate successful login
-      localStorage.setItem("user", JSON.stringify({ email }));
+      const user = await findOrCreateUser(email);
+      localStorage.setItem("user", JSON.stringify(user));
       router.push("/profile");
     } else {
       setError("Please enter a valid email and password.");
@@ -72,8 +73,8 @@ export default function LoginPage() {
   const handleSocialLogin = async () => {
     setIsLoading(true);
     await new Promise(resolve => setTimeout(resolve, 1000));
-    // Simulate successful login
-    localStorage.setItem("user", JSON.stringify({ email: "user@google.com" }));
+    const user = await findOrCreateUser("user@google.com");
+    localStorage.setItem("user", JSON.stringify(user));
     router.push("/profile");
     setIsLoading(false);
   }
@@ -144,5 +145,3 @@ export default function LoginPage() {
       </div>
   );
 }
-
-    

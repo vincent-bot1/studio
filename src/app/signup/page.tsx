@@ -15,6 +15,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Loader2 } from "lucide-react";
+import { findOrCreateUser } from "@/services/users.service";
 
 
 function GoogleIcon(props: React.SVGProps<SVGSVGElement>) {
@@ -57,11 +58,10 @@ export default function SignUpPage() {
     e.preventDefault();
     setIsLoading(true);
     setError(null);
-    // This is a mock sign-up. In a real app, you'd use Firebase Auth or another service.
     await new Promise(resolve => setTimeout(resolve, 1000));
     if (email && password.length >= 6) {
-      // Simulate successful sign-up and login
-      localStorage.setItem("user", JSON.stringify({ email }));
+      const user = await findOrCreateUser(email);
+      localStorage.setItem("user", JSON.stringify(user));
       router.push("/profile");
     } else if (password.length < 6) {
       setError("Password must be at least 6 characters long.");
@@ -74,8 +74,8 @@ export default function SignUpPage() {
   const handleSocialLogin = async () => {
     setIsLoading(true);
     await new Promise(resolve => setTimeout(resolve, 1000));
-    // Simulate successful login
-    localStorage.setItem("user", JSON.stringify({ email: "user@google.com" }));
+    const user = await findOrCreateUser("user@google.com");
+    localStorage.setItem("user", JSON.stringify(user));
     router.push("/profile");
     setIsLoading(false);
   }
@@ -147,5 +147,3 @@ export default function SignUpPage() {
       </div>
   );
 }
-
-    

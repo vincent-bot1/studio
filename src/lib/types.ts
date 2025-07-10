@@ -1,5 +1,6 @@
 
 
+
 export type AdCategory = 'Phones' | 'Furniture' | 'Electronics' | 'Vehicles' | 'Fashion' | 'Other';
 export type AdLocation = 'Nairobi' | 'Mombasa' | 'Kisumu' | 'Nakuru' | 'Eldoret';
 
@@ -28,3 +29,10 @@ export type Review = {
     sentiment: 'Positive' | 'Negative' | 'Neutral';
 };
 
+export type User = {
+  id: string;
+  email: string;
+  isVerified: boolean;
+  status: 'active' | 'inactive';
+  createdAt: Date;
+};
