@@ -4,4 +4,6 @@ import './flows/generate-image-flow';
 import './flows/generate-description-flow';
 import './flows/scam-detector-flow';
 import './flows/face-comparison-flow';
+import './flows/report-problem-flow';
+
 
