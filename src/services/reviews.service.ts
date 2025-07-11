@@ -4,7 +4,6 @@
 import { db } from '@/lib/firebase';
 import type { Review } from '@/lib/types';
 import { collection, addDoc, getDocs, query, where, serverTimestamp } from 'firebase/firestore';
-import { analyzeReviewSentiment } from '@/ai/flows/analyze-review-flow';
 
 const reviewsCollection = collection(db, 'reviews');
 
@@ -20,11 +19,9 @@ export async function createReview(reviewData: CreateReviewInput): Promise<strin
         console.warn("Firebase is not configured. Skipping review creation.");
         return new Date().getTime().toString();
     }
-    const sentimentResult = await analyzeReviewSentiment(reviewData.comment);
 
     const docRef = await addDoc(reviewsCollection, { 
-        ...reviewData, 
-        sentiment: sentimentResult.sentiment,
+        ...reviewData,
         createdAt: serverTimestamp() 
     });
     return docRef.id;
@@ -44,7 +41,7 @@ export async function getReviewsByUser(email: string): Promise<Review[]> {
             id: doc.id, 
             ...data,
             // Convert Firestore Timestamp to JS Date
-            createdAt: data.createdAt.toDate(),
+            createdAt: data.createdAt?.toDate ? data.createdAt.toDate() : new Date(),
         } as Review);
     });
     // Sort by most recent first

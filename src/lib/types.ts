@@ -24,7 +24,7 @@ export type Review = {
     rating: number; // 1 to 5
     comment: string;
     createdAt: Date;
-    sentiment: 'Positive' | 'Negative' | 'Neutral';
+    sentiment?: 'Positive' | 'Negative' | 'Neutral'; // Made optional
 };
 
 export type User = {

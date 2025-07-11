@@ -10,10 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import { MapPin, Tag, MessageSquare, ShieldAlert, ShieldCheck, Loader2, CheckCircle, Eye, User } from 'lucide-react';
-import { analyzeAdForScams } from '@/ai/flows/scam-detector-flow';
-import { Suspense } from 'react';
-import { Skeleton } from '@/components/ui/skeleton';
+import { MapPin, Tag, MessageSquare, CheckCircle, Eye, User } from 'lucide-react';
 import type { Metadata, ResolvingMetadata } from 'next';
 
 type Props = {
@@ -61,52 +58,6 @@ export async function generateMetadata(
     },
   }
 }
-
-async function AISafetyCheck({ title, description, price }: { title: string; description: string; price: number }) {
-  const safetyCheck = await analyzeAdForScams({ title, description, price });
-
-  if (!safetyCheck) return null;
-
-  const isLikelyScam = safetyCheck.isLikelyScam;
-
-  return (
-    <Card className={isLikelyScam ? 'border-destructive bg-destructive/10' : 'border-green-500/20 bg-green-500/5'}>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg font-headline">
-          {isLikelyScam ? (
-            <ShieldAlert className="h-5 w-5 text-destructive" />
-          ) : (
-            <ShieldCheck className="h-5 w-5 text-green-600" />
-          )}
-          AI Safety Check
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p className={isLikelyScam ? 'text-destructive' : 'text-green-700'}>
-          {safetyCheck.reason}
-        </p>
-      </CardContent>
-    </Card>
-  );
-}
-
-function AISafetyCheckSkeleton() {
-  return (
-     <Card>
-      <CardHeader>
-        <CardTitle className="flex items-center gap-2 text-lg font-headline">
-          <Loader2 className="h-5 w-5 animate-spin" />
-          AI Safety Check
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-2">
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-2/3" />
-      </CardContent>
-    </Card>
-  )
-}
-
 
 export default async function AdDetailPage({ params }: { params: { id: string } }) {
   const ad = await getAdById(params.id);
@@ -204,11 +155,6 @@ export default async function AdDetailPage({ params }: { params: { id: string } 
             </div>
           </CardContent>
         </Card>
-        
-        <Suspense fallback={<AISafetyCheckSkeleton />}>
-          <AISafetyCheck title={ad.title} description={ad.description} price={ad.price} />
-        </Suspense>
-
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useForm, useWatch } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@/components/ui/button";
@@ -19,11 +19,9 @@ import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, UploadCloud, Wand2, Star } from "lucide-react";
-import { generateImageForAd } from "@/ai/flows/generate-image-flow";
-import { generateDescriptionForAd } from "@/ai/flows/generate-description-flow";
+import { Loader2, UploadCloud, Star } from "lucide-react";
 import { createAd } from "@/services/ads.service";
-import { useState, useCallback, useEffect } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Switch } from "@/components/ui/switch";
 import { useRouter } from "next/navigation";
@@ -60,9 +58,6 @@ export default function PostAdPage() {
   const { toast } = useToast();
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isGeneratingImage, setIsGeneratingImage] = useState(false);
-  const [isGeneratingDesc, setIsGeneratingDesc] = useState(false);
-  const [generatedImage, setGeneratedImage] = useState<string | null>(null);
   const [user, setUser] = useState<User | null>(null);
 
   useEffect(() => {
@@ -90,53 +85,14 @@ export default function PostAdPage() {
     },
   });
 
-  const adTitle = useWatch({ control: form.control, name: 'title' });
-
-  const handleGenerateDescription = useCallback(async () => {
-    if (!adTitle) {
-      toast({
-        variant: "destructive",
-        title: "Title is missing",
-        description: "Please enter a title before generating a description.",
-      });
-      return;
-    }
-    setIsGeneratingDesc(true);
-    try {
-      const result = await generateDescriptionForAd(adTitle);
-      if (result?.description) {
-        form.setValue("description", result.description, { shouldValidate: true });
-        toast({
-          title: "Description Generated!",
-          description: "The AI has created a description for your ad.",
-        });
-      }
-    } catch (error) {
-      console.error("Failed to generate description:", error);
-      toast({
-        variant: "destructive",
-        title: "Generation Failed",
-        description: "There was an error generating the ad description. Please try again.",
-      });
-    } finally {
-      setIsGeneratingDesc(false);
-    }
-  }, [adTitle, form, toast]);
-
-
   async function onSubmit(values: z.infer<typeof formSchema>) {
      if (!user) {
         toast({ variant: 'destructive', title: 'Not logged in', description: 'You must be logged in.' });
         return;
     }
     setIsSubmitting(true);
-    setIsGeneratingImage(true);
-    setGeneratedImage(null);
     try {
-      const imageResult = await generateImageForAd(values.title);
-      const imageUrl = imageResult?.imageUrl || 'https://placehold.co/600x400.png';
-      
-      setGeneratedImage(imageUrl);
+      const imageUrl = 'https://placehold.co/600x400.png';
       
       const adData = {
         ...values,
@@ -152,11 +108,10 @@ export default function PostAdPage() {
         description: "Your ad has been successfully submitted for review.",
       });
       form.reset();
-      setGeneratedImage(null);
       router.push('/profile');
 
     } catch (error) {
-      console.error("Failed to generate image or submit ad:", error);
+      console.error("Failed to submit ad:", error);
       toast({
         variant: "destructive",
         title: "Submission Failed",
@@ -164,11 +119,10 @@ export default function PostAdPage() {
       });
     } finally {
       setIsSubmitting(false);
-      setIsGeneratingImage(false);
     }
   }
   
-  const isLoading = isSubmitting || isGeneratingDesc || isGeneratingImage;
+  const isLoading = isSubmitting;
 
   return (
     <div className="max-w-2xl mx-auto">
@@ -199,23 +153,8 @@ export default function PostAdPage() {
                 name="description"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="flex items-center justify-between">
+                    <FormLabel>
                       <span>Description</span>
-                      <Button 
-                        type="button" 
-                        variant="ghost" 
-                        size="sm" 
-                        onClick={handleGenerateDescription} 
-                        disabled={!adTitle || isLoading}
-                        className="text-primary hover:text-primary -mr-2"
-                      >
-                        {isGeneratingDesc ? (
-                          <Loader2 className="h-4 w-4 animate-spin mr-2"/>
-                        ) : (
-                          <Wand2 className="h-4 w-4 mr-2" />
-                        )}
-                        Generate with AI
-                      </Button>
                     </FormLabel>
                     <FormControl>
                       <Textarea placeholder="Describe your item in detail..." className="min-h-[120px]" {...field} disabled={isLoading}/>
@@ -311,7 +250,7 @@ export default function PostAdPage() {
                         Make this ad premium
                       </FormLabel>
                       <FormDescription>
-                        Your ad will be displayed 5x more than normal posts.
+                        Your ad will be displayed more prominently.
                       </FormDescription>
                     </div>
                     <FormControl>
@@ -328,26 +267,13 @@ export default function PostAdPage() {
               <div>
                 <FormLabel>Ad Image</FormLabel>
                 <div className="mt-2 aspect-video w-full bg-muted rounded-lg flex items-center justify-center border-2 border-dashed">
-                  {isGeneratingImage ? (
-                    <div className="flex flex-col items-center gap-2 text-muted-foreground">
-                      <Loader2 className="h-8 w-8 animate-spin" />
-                      <p>Generating your ad image...</p>
-                    </div>
-                  ) : generatedImage ? (
-                     <div className="relative w-full h-full rounded-lg overflow-hidden">
-                       <Image src={generatedImage} alt="Generated ad image" layout="fill" objectFit="cover" />
-                     </div>
-                  ) : (
-                    <div className="text-center text-muted-foreground">
-                      <UploadCloud className="mx-auto h-12 w-12" />
-                      <p className="mt-2 text-sm">An image will be generated automatically based on your ad title.</p>
-                      <p className="text-xs text-muted-foreground/80">This happens when you click Submit.</p>
-                    </div>
-                  )}
+                  <div className="text-center text-muted-foreground">
+                    <UploadCloud className="mx-auto h-12 w-12" />
+                    <p className="mt-2 text-sm">A default placeholder image will be used.</p>
+                    <p className="text-xs text-muted-foreground/80">You can upload your own images after submission.</p>
+                  </div>
                 </div>
-                <FormDescription className="mt-2">We use AI to create a stunning image for your listing. You can upload your own images after submission.</FormDescription>
               </div>
-
 
               <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
                 {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
