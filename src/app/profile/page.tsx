@@ -266,8 +266,8 @@ function PrivateProfileView({ user }: { user: LoggedInUser }) {
               <CardContent>
                   {isPending ? (
                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <Card className="h-60 w-full" />
-                          <Card className="h-60 w-full" />
+                          <Skeleton className="h-60 w-full" />
+                          <Skeleton className="h-60 w-full" />
                       </div>
                   ) : userAds.length > 0 ? (
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -292,8 +292,8 @@ function PrivateProfileView({ user }: { user: LoggedInUser }) {
               <CardContent>
                    {isPending ? (
                        <div className="space-y-4">
-                          <div className="h-20 w-full" />
-                          <div className="h-20 w-full" />
+                          <Skeleton className="h-20 w-full" />
+                          <Skeleton className="h-20 w-full" />
                       </div>
                   ) : userReviews.length > 0 ? (
                       <div className="space-y-4">
@@ -399,8 +399,8 @@ function PublicProfileView({ user }: { user: User }) {
           <CardContent>
             {isPending ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <Card><div className="h-60 w-full" /></Card>
-                <Card><div className="h-60 w-full" /></Card>
+                  <Skeleton className="h-60 w-full" />
+                  <Skeleton className="h-60 w-full" />
               </div>
             ) : userAds.length > 0 ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -420,8 +420,8 @@ function PublicProfileView({ user }: { user: User }) {
           <CardContent>
             {isPending ? (
               <div className="space-y-4">
-                <Card><div className="h-20 w-full" /></Card>
-                <Card><div className="h-20 w-full" /></Card>
+                  <Skeleton className="h-20 w-full" />
+                  <Skeleton className="h-20 w-full" />
               </div>
             ) : userReviews.length > 0 ? (
               <div className="space-y-4">

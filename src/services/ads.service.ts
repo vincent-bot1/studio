@@ -1,6 +1,8 @@
 
+'use server';
+
 import { db } from '@/lib/firebase';
-import { Ad } from '@/lib/types';
+import type { Ad } from '@/lib/types';
 import { collection, addDoc, getDocs, doc, getDoc, query, updateDoc, increment, where, deleteDoc } from 'firebase/firestore';
 
 const adsCollection = collection(db, 'ads');
@@ -52,7 +54,19 @@ export async function getAdsByUser(email: string): Promise<Ad[]> {
 export async function getAdById(id: string): Promise<Ad | null> {
     if (!isFirebaseConfigured()) {
       console.warn("Firebase is not configured. Returning null for ad.");
-      return null;
+      // Find a mock ad for local development
+      return {
+        id: '1',
+        title: 'Mock Ad: Please configure Firebase',
+        description: 'This is a mock ad because your Firebase project is not configured. Please add your credentials to the .env file.',
+        price: 100,
+        category: 'Electronics',
+        location: 'Nairobi',
+        images: ['https://placehold.co/600x400.png'],
+        sellerEmail: 'mock@test.com',
+        sellerPhone: '0712345678',
+        views: 0,
+      };
     }
     const docRef = doc(db, 'ads', id);
     const docSnap = await getDoc(docRef);

@@ -1,4 +1,6 @@
 
+'use server';
+
 import { db } from '@/lib/firebase';
 import type { Review } from '@/lib/types';
 import { collection, addDoc, getDocs, query, where, serverTimestamp } from 'firebase/firestore';
