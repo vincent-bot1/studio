@@ -4,7 +4,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { AlertCircle, ArrowLeft } from "lucide-react";
+import { AlertCircle, ArrowLeft, Rocket } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -23,11 +23,16 @@ export default function SettingsPage() {
           <CardDescription>Manage your account settings and preferences.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6">
-            <div className="space-y-2">
-                <h3 className="font-semibold">General</h3>
-                <p className="text-muted-foreground text-sm">More settings coming soon!</p>
+            <div className="space-y-4 p-4 border rounded-lg bg-primary/10">
+                 <h3 className="font-semibold flex items-center gap-2"><Rocket className="text-primary"/> Ready to Launch?</h3>
+                 <p className="text-sm text-muted-foreground">Follow our step-by-step guide to get your website online in minutes.</p>
+                 <Button asChild>
+                    <Link href="/deployment-guide">
+                        View Deployment Guide
+                    </Link>
+                 </Button>
             </div>
-            
+
             <Separator />
             
             <div className="space-y-4">
