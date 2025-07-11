@@ -11,12 +11,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { redirect } from 'next/navigation';
 import { Button } from '@/components/ui/button';
-import { Search, Handshake, Phone } from 'lucide-react';
+import { Search, Handshake, Phone, Rocket } from 'lucide-react';
+import Link from 'next/link';
 
 // Mock data for filters - this can be moved to a database later
 const categories = ['Phones', 'Furniture', 'Electronics', 'Vehicles', 'Fashion', 'Other'];
@@ -105,6 +106,25 @@ export default async function Home({ searchParams }: { searchParams: { q?: strin
 
   return (
     <div className="space-y-12">
+       <Card className="mb-8 bg-primary/10 border-primary/20">
+            <CardHeader>
+                <CardTitle className="font-headline text-2xl flex items-center gap-3">
+                    <Rocket className="text-primary h-6 w-6" />
+                    Your Website is Ready to Launch!
+                </CardTitle>
+                <CardDescription>
+                    This is a local preview of your application. To make it available to the public and get your shareable link for GitHub, follow the simple deployment guide.
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Button asChild>
+                    <Link href="/deployment-guide">
+                        View Deployment Guide
+                    </Link>
+                </Button>
+            </CardContent>
+        </Card>
+
       <div 
         className="relative bg-cover bg-center rounded-lg overflow-hidden min-h-[400px] flex items-center justify-center text-center p-4"
         style={{ backgroundImage: "url('https://placehold.co/1280x400.png')" }}
