@@ -1,6 +1,7 @@
 
 
 
+
 export type AdCategory = 'Phones' | 'Furniture' | 'Electronics' | 'Vehicles' | 'Fashion' | 'Other';
 export type AdLocation = 'Nairobi' | 'Mombasa' | 'Kisumu' | 'Nakuru' | 'Eldoret';
 
