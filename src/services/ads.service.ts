@@ -6,12 +6,26 @@ import { collection, addDoc, getDocs, doc, getDoc, query, updateDoc, increment, 
 
 const adsCollection = collection(db, 'ads');
 
+// Helper to check if Firebase is configured
+function isFirebaseConfigured() {
+  return process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID && process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID !== 'your-project-id';
+}
+
 export async function createAd(adData: Omit<Ad, 'id' | 'views'>): Promise<string> {
+  if (!isFirebaseConfigured()) {
+    console.warn("Firebase is not configured. Skipping ad creation.");
+    // Return a mock ID for UI testing purposes
+    return new Date().getTime().toString();
+  }
   const docRef = await addDoc(adsCollection, { ...adData, views: 0 });
   return docRef.id;
 }
 
 export async function getAds(): Promise<Ad[]> {
+    if (!isFirebaseConfigured()) {
+      console.warn("Firebase is not configured. Returning empty ads list.");
+      return []; // Return empty array to prevent crashing
+    }
     const q = query(adsCollection);
     const querySnapshot = await getDocs(q);
     const ads: Ad[] = [];
@@ -22,6 +36,10 @@ export async function getAds(): Promise<Ad[]> {
 }
 
 export async function getAdsByUser(email: string): Promise<Ad[]> {
+    if (!isFirebaseConfigured()) {
+      console.warn("Firebase is not configured. Returning empty ads list.");
+      return [];
+    }
     const q = query(adsCollection, where("sellerEmail", "==", email));
     const querySnapshot = await getDocs(q);
     const ads: Ad[] = [];
@@ -33,6 +51,10 @@ export async function getAdsByUser(email: string): Promise<Ad[]> {
 
 
 export async function getAdById(id: string): Promise<Ad | null> {
+    if (!isFirebaseConfigured()) {
+      console.warn("Firebase is not configured. Returning null for ad.");
+      return null;
+    }
     const docRef = doc(db, 'ads', id);
     const docSnap = await getDoc(docRef);
 
@@ -62,6 +84,10 @@ export async function getAdById(id: string): Promise<Ad | null> {
 }
 
 export async function deleteAd(adId: string): Promise<void> {
+    if (!isFirebaseConfigured()) {
+      console.warn("Firebase is not configured. Skipping ad deletion.");
+      return;
+    }
     const adDocRef = doc(db, 'ads', adId);
     await deleteDoc(adDocRef);
 }
