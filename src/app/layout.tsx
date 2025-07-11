@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: 'Kenya Classifieds',
     images: [
       {
-        url: 'https://placehold.co/1200x630.png',
+        url: '/opengraph-image.png',
         width: 1200,
         height: 630,
         alt: 'A vibrant marketplace in Kenya, showing people shopping for various goods.',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Kenya Classifieds - Buy & Sell New and Used Goods Locally',
     description: 'The best online marketplace in Kenya to buy and sell second-hand goods.',
-    images: ['https://placehold.co/1200x630.png'],
+    images: [`${siteUrl}/twitter-image.png`],
   },
   robots: {
     index: true,
@@ -56,6 +56,12 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  alternates: {
+    canonical: '/',
+    types: {
+      'application/rss+xml': `${siteUrl}/rss.xml`,
+    }
+  }
 };
 
 export default function RootLayout({
