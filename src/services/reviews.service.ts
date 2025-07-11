@@ -8,7 +8,16 @@ const reviewsCollection = collection(db, 'reviews');
 
 type CreateReviewInput = Omit<Review, 'id' | 'createdAt' | 'sentiment'>;
 
+// Helper to check if Firebase is configured
+function isFirebaseConfigured() {
+  return !!process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID && process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID !== 'your-project-id';
+}
+
 export async function createReview(reviewData: CreateReviewInput): Promise<string> {
+    if (!isFirebaseConfigured()) {
+        console.warn("Firebase is not configured. Skipping review creation.");
+        return new Date().getTime().toString();
+    }
     const sentimentResult = await analyzeReviewSentiment(reviewData.comment);
 
     const docRef = await addDoc(reviewsCollection, { 
@@ -20,6 +29,10 @@ export async function createReview(reviewData: CreateReviewInput): Promise<strin
 }
 
 export async function getReviewsByUser(email: string): Promise<Review[]> {
+    if (!isFirebaseConfigured()) {
+        console.warn("Firebase is not configured. Returning empty reviews list.");
+        return [];
+    }
     const q = query(reviewsCollection, where("reviewedUserEmail", "==", email));
     const querySnapshot = await getDocs(q);
     const reviews: Review[] = [];

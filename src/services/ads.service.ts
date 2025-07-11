@@ -8,7 +8,7 @@ const adsCollection = collection(db, 'ads');
 
 // Helper to check if Firebase is configured
 function isFirebaseConfigured() {
-  return process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID && process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID !== 'your-project-id';
+  return !!process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID && process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID !== 'your-project-id';
 }
 
 export async function createAd(adData: Omit<Ad, 'id' | 'views'>): Promise<string> {
