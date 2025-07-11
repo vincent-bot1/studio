@@ -32,27 +32,15 @@ async function AdList({ searchQuery, category, location }: { searchQuery?: strin
     return categoryMatch && locationMatch && searchMatch;
   });
 
-  // Sort ads to show premium, then verified sellers first
   const sortedAds = filteredAds.sort((a, b) => {
-    const aScore = (a.isPremium ? 10 : 0) + (a.sellerIsVerified ? 5 : 0);
-    const bScore = (b.isPremium ? 10 : 0) + (b.sellerIsVerified ? 5 : 0);
-    return bScore - aScore;
+    if (a.isPremium && !b.isPremium) return -1;
+    if (!a.isPremium && b.isPremium) return 1;
+    if (a.sellerIsVerified && !b.sellerIsVerified) return -1;
+    if (!a.sellerIsVerified && b.sellerIsVerified) return 1;
+    return 0; // Or some other default sort like date
   });
 
-  // Duplicate premium ads to increase visibility
-  const boostedAds: Ad[] = [];
-  sortedAds.forEach(ad => {
-    if (ad.isPremium) {
-      for (let i = 0; i < 5; i++) {
-        boostedAds.push({ ...ad, id: `${ad.id}-${i}` }); // Add unique key for React
-      }
-    } else {
-      boostedAds.push(ad);
-    }
-  });
-
-
-  if (boostedAds.length === 0) {
+  if (sortedAds.length === 0) {
     return (
       <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4">
         <div className="text-center py-12">
@@ -65,7 +53,7 @@ async function AdList({ searchQuery, category, location }: { searchQuery?: strin
   
   return (
      <>
-      {boostedAds.map((ad) => (
+      {sortedAds.map((ad) => (
         <AdCard ad={ad} key={ad.id} />
       ))}
      </>
@@ -99,8 +87,8 @@ async function handleFilter(formData: FormData) {
   
   const params = new URLSearchParams();
   if (currentQuery) params.set('q', currentQuery);
-  if (category !== 'all') params.set('category', category);
-  if (location !== 'all') params.set('location', location);
+  if (category && category !== 'all') params.set('category', category);
+  if (location && location !== 'all') params.set('location', location);
 
   redirect(`/?${params.toString()}`);
 }

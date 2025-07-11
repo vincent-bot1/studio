@@ -12,7 +12,7 @@ interface AdCardProps {
 
 export default function AdCard({ ad }: AdCardProps) {
   return (
-    <Link href={`/ad/${ad.id.split('-')[0]}`}>
+    <Link href={`/ad/${ad.id}`}>
       <Card className="h-full flex flex-col overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-1 group">
         <CardHeader className="p-0">
           <div className="relative aspect-video overflow-hidden">
