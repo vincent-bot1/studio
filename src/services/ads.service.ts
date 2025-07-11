@@ -1,5 +1,4 @@
 
-
 import { db } from '@/lib/firebase';
 import { Ad } from '@/lib/types';
 import { collection, addDoc, getDocs, doc, getDoc, query, updateDoc, increment, where, deleteDoc } from 'firebase/firestore';
