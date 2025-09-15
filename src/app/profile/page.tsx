@@ -28,6 +28,7 @@ import type { Ad, Review, User } from "@/lib/types";
 import { getAdsByUser } from "@/services/ads.service";
 import { getReviewsByUser, createReview } from "@/services/reviews.service";
 import AdCard from "@/components/ad-card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { findOrCreateUser } from "@/services/users.service";
@@ -167,7 +168,7 @@ function PrivateProfileView({ user }: { user: LoggedInUser }) {
                                   name="reviewedUserEmail"
                                   render={({ field }) => (
                                       <FormItem>
-                                          <FormLabel>User's Email</FormLabel>
+                                          <FormLabel>User&apos;s Email</FormLabel>
                                           <FormControl>
                                               <Input placeholder="seller@example.com" {...field} />
                                           </FormControl>
@@ -275,7 +276,7 @@ function PrivateProfileView({ user }: { user: LoggedInUser }) {
                       </div>
                   ) : (
                       <div className="text-center py-8">
-                          <p className="text-muted-foreground">You haven't posted any ads yet.</p>
+                          <p className="text-muted-foreground">You haven&apos;t posted any ads yet.</p>
                           <Button asChild className="mt-4">
                               <Link href="/post-ad">Post Your First Ad</Link>
                           </Button>

@@ -61,7 +61,7 @@ export default function ReportProblemPage() {
             <AlertCircle /> Report a Problem
           </CardTitle>
           <CardDescription>
-            Experiencing an issue or have a suggestion? Let us know and we'll forward it to our team.
+            Experiencing an issue or have a suggestion? Let us know and we&apos;ll forward it to our team.
           </CardDescription>
         </CardHeader>
         <CardContent>

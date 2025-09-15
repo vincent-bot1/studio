@@ -25,6 +25,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Switch } from "@/components/ui/switch";
 import { useRouter } from "next/navigation";
+import type { AdCategory, AdLocation } from "@/lib/types";
 
 // Mock data for filters - this can be moved to a database later
 const categories = ['Phones', 'Furniture', 'Electronics', 'Vehicles', 'Fashion', 'Other'];
@@ -96,6 +97,8 @@ export default function PostAdPage() {
       
       const adData = {
         ...values,
+        category: values.category as AdCategory,
+        location: values.location as AdLocation,
         images: [imageUrl],
         sellerIsVerified: user?.isVerified || false,
         sellerEmail: user.email,

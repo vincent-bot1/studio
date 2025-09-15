@@ -46,7 +46,7 @@ async function AdList({ searchQuery, category, location }: { searchQuery?: strin
       <div className="sm:col-span-2 lg:col-span-3 xl:col-span-4">
         <div className="text-center py-12">
           <h2 className="text-2xl font-headline font-semibold">No Ads Found</h2>
-          <p className="text-muted-foreground mt-2">Try adjusting your filters or search to find what you're looking for.</p>
+          <p className="text-muted-foreground mt-2">Try adjusting your filters or search to find what you&apos;re looking for.</p>
         </div>
       </div>
     );
@@ -95,10 +95,11 @@ async function handleFilter(formData: FormData) {
 }
 
 
-export default async function Home({ searchParams }: { searchParams: { q?: string, category?: string, location?: string }}) {
-  const searchQuery = searchParams.q || '';
-  const category = searchParams.category || 'all';
-  const location = searchParams.location || 'all';
+export default async function Home({ searchParams }: { searchParams: Promise<{ q?: string, category?: string, location?: string }> }) {
+  const params = await searchParams
+  const searchQuery = params.q || '';
+  const category = params.category || 'all';
+  const location = params.location || 'all';
   
   // This is a workaround to allow form actions to re-render the page with new search params
   const key = `${searchQuery}-${category}-${location}`;
@@ -175,7 +176,7 @@ export default async function Home({ searchParams }: { searchParams: { q?: strin
             <div className="p-6 bg-card border rounded-lg">
                 <Search className="h-10 w-10 text-primary mx-auto mb-4"/>
                 <h3 className="text-xl font-semibold font-headline mb-2">1. Find Your Item</h3>
-                <p className="text-muted-foreground">Use our powerful search and filtering tools to browse thousands of listings and find exactly what you're looking for.</p>
+                <p className="text-muted-foreground">Use our powerful search and filtering tools to browse thousands of listings and find exactly what you&apos;re looking for.</p>
             </div>
              <div className="p-6 bg-card border rounded-lg">
                 <Phone className="h-10 w-10 text-primary mx-auto mb-4"/>
