@@ -14,14 +14,14 @@ import { MapPin, Tag, MessageSquare, CheckCircle, Eye, User } from 'lucide-react
 import type { Metadata, ResolvingMetadata } from 'next';
 
 type Props = {
-  params: { id: string }
+  params: Promise<{ id: string }>
 }
 
 export async function generateMetadata(
   { params }: Props,
   parent: ResolvingMetadata
 ): Promise<Metadata> {
-  const id = params.id
+  const { id } = await params
   const ad = await getAdById(id);
 
   if (!ad) {
@@ -59,8 +59,9 @@ export async function generateMetadata(
   }
 }
 
-export default async function AdDetailPage({ params }: { params: { id: string } }) {
-  const ad = await getAdById(params.id);
+export default async function AdDetailPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params
+  const ad = await getAdById(id);
 
   if (!ad) {
     notFound();

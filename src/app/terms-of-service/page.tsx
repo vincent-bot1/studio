@@ -14,7 +14,7 @@ export default function TermsOfServicePage() {
           <section>
             <h2 className="text-xl font-headline font-semibold">1. Acceptance of Terms</h2>
             <p>
-              By accessing and using Kenya Classifieds ("the Service"), you accept and agree to be bound by the terms and provision of this agreement. In addition, when using these particular services, you shall be subject to any posted guidelines or rules applicable to such services. Any participation in this service will constitute acceptance of this agreement.
+              By accessing and using Kenya Classifieds (&quot;the Service&quot;), you accept and agree to be bound by the terms and provision of this agreement. In addition, when using these particular services, you shall be subject to any posted guidelines or rules applicable to such services. Any participation in this service will constitute acceptance of this agreement.
             </p>
           </section>
 
@@ -45,7 +45,7 @@ export default function TermsOfServicePage() {
           <section>
             <h2 className="text-xl font-headline font-semibold">5. Disclaimer of Warranties</h2>
             <p>
-                The Service is provided "as is". We and our suppliers and licensors hereby disclaim all warranties of any kind, express or implied, including, without limitation, the warranties of merchantability, fitness for a particular purpose and non-infringement.
+                The Service is provided &quot;as is&quot;. We and our suppliers and licensors hereby disclaim all warranties of any kind, express or implied, including, without limitation, the warranties of merchantability, fitness for a particular purpose and non-infringement.
             </p>
            </section>
 

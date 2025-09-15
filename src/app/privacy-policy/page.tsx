@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
           <section>
             <h2 className="text-xl font-headline font-semibold">1. Introduction</h2>
             <p>
-              Welcome to Kenya Classifieds ("we", "our", "us"). We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about our policy, or our practices with regards to your personal information, please contact us. This Privacy Policy applies to all information collected through our website and/or any related services, sales, marketing or events. Please also review our <Link href="/terms-of-service" className="underline hover:text-primary">Terms of Service</Link>.
+              Welcome to Kenya Classifieds (&quot;we&quot;, &quot;our&quot;, &quot;us&quot;). We are committed to protecting your personal information and your right to privacy. If you have any questions or concerns about our policy, or our practices with regards to your personal information, please contact us. This Privacy Policy applies to all information collected through our website and/or any related services, sales, marketing or events. Please also review our <Link href="/terms-of-service" className="underline hover:text-primary">Terms of Service</Link>.
             </p>
           </section>
 

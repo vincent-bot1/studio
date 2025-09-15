@@ -29,7 +29,7 @@ export default function AboutUsPage() {
                 Our Mission
               </h2>
               <p className="text-lg leading-relaxed">
-                Our mission is to empower every Kenyan by creating a safe, simple, and effective online marketplace. We are dedicated to connecting people, fostering local commerce, and building a sustainable future where second-hand doesn't mean second-best.
+                Our mission is to empower every Kenyan by creating a safe, simple, and effective online marketplace. We are dedicated to connecting people, fostering local commerce, and building a sustainable future where second-hand doesn&apos;t mean second-best.
               </p>
             </section>
 
